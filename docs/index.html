@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="uk" data-look="dome">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Хоп!</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -46 100 90'%3E%3Cpath d='M0 32C-46 2-38-34-16-34-6-34 0-26 0-19 0-26 6-34 16-34 38-34 46 2 0 32Z' fill='%23e02850'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1d0410">
+<meta property="og:title" content="Для тебе є запрошення">
+<meta property="og:description" content="Хоп!: відкрий і дай відповідь.">
+<meta property="og:image" content="https://trubaevd1-sys.github.io/musical-journey/img/dome/og.jpg">
+<link rel="preload" href="scene.js" as="script">
+<style>
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/sofia-sans-extra-condensed-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/sofia-sans-extra-condensed-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Dela Gothic One";src:url(fonts/dela-gothic-one-cyrillic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Dela Gothic One";src:url(fonts/dela-gothic-one-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Rubik";src:url(fonts/rubik-cyrillic.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Rubik";src:url(fonts/rubik-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(fonts/unbounded-cyrillic.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;src:url(fonts/unbounded-latin.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Caveat;src:url(fonts/caveat-cyrillic.woff2) format("woff2");font-weight:400 700;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin.woff2) format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:Onest;src:url(fonts/onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* кольори кімнати плавно перетікають, коли міняється тема */
+@property --a{syntax:"<color>";inherits:true;initial-value:#8a1a3e}
+@property --b{syntax:"<color>";inherits:true;initial-value:#1d0410}
+@property --panel{syntax:"<color>";inherits:true;initial-value:#34091d}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#fff3e8}
+@property --soft{syntax:"<color>";inherits:true;initial-value:#e6bfb8}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#ff9aac}
+@property --cx{syntax:"<percentage>";inherits:true;initial-value:50%}
+:root{--vh:1vh}@supports(height:1svh){:root{--vh:1svh}}
+:root{color-scheme:dark;--a:#8a1a3e;--b:#1d0410;--panel:#34091d;--ink:#fff3e8;--soft:#e6bfb8;--accent:#ff9aac;--line:#ffe0bb2b;--field:#ffffff12;--b1:#ffe9c0;--b2:#f0b55f;--bink:#43140a;--ring:#ffd592;--rh:calc(40*var(--vh));--pad:20px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:calc(100*var(--vh));font:16px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:var(--b);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(118% 76% at var(--cx,50%) var(--cy,44%),var(--a),var(--b) 96%)}
+h1,h2,h3{font-family:var(--fh),Onest,sans-serif;font-weight:600;line-height:1.18;margin:0;text-wrap:balance;letter-spacing:-.025em}
+h1{font-size:clamp(25px,7vw,33px)}h2{font-size:23px}h3{font-size:17px;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}img{max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+:focus-visible{outline:2.5px solid var(--ring);outline-offset:3px}
+.stack{display:grid;gap:22px;align-content:start}.t{gap:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.soft{color:var(--soft)}.small{font-size:14.5px;line-height:1.5}.any{overflow-wrap:anywhere}
+.btn{min-height:58px;padding:14px 26px;border-radius:20px;font-weight:650;font-size:17px;line-height:1.2;color:var(--bink);background:linear-gradient(178deg,var(--b1),var(--b2));box-shadow:inset 0 1px 0 #ffffff8c,0 16px 30px -18px #000c;text-align:center;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .18s,filter .18s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.btn[disabled]{background:var(--field);color:var(--soft);box-shadow:inset 0 0 0 1.5px var(--line);pointer-events:none}
+.btn.alt{background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{min-height:46px;font-size:15px;padding:8px 15px;border-radius:15px}.wide{width:100%}
+.link{min-height:44px;font-weight:550;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1.5px;text-underline-offset:5px;display:inline-flex;align-items:center}
+.tag{font-size:11.5px;font-weight:700;background:linear-gradient(#ffe9b8,#eeb55e);color:#43140a;border-radius:7px;padding:2px 7px;white-space:nowrap;font-family:Onest;letter-spacing:0}
+.badge{background:#ff4d74;color:#fff;border-radius:99px;font-size:12px;font-weight:700;min-width:20px;height:20px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;margin-left:6px}
+
+/* кімната з подарунком: стоїть за сторінкою */
+#room{position:fixed;inset:0 0 auto;height:calc(100*var(--vh));z-index:0;display:none}
+#room canvas,#room img{position:absolute;inset:0;width:100%;height:100%;display:block}#room canvas{transition:opacity .2s}
+#room img{object-fit:contain;transition:opacity .4s}#room.on img{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.L-home #room,.L-side #room,.L-gift #room{display:block}
+.L-gift #room img{top:var(--gt,0px);height:calc(100% - var(--gt,0px) - var(--gb,0px))}
+.L-page{--cy:0%}.L-home .brand{visibility:hidden}
+.top{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:8px max(18px,3vw);pointer-events:none}.top>*{pointer-events:auto}
+.brand{font:700 18px var(--fh),sans-serif;letter-spacing:-.04em;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.top nav{display:flex}.top nav a{min-height:44px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:15.5px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.legal{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14.5px;color:var(--soft)}
+
+/* головна */
+.L-home #room{position:absolute;height:min(calc(100*var(--vh)),960px)}
+.hero{height:min(calc(100*var(--vh)),960px);min-height:590px;display:flex;flex-direction:column;align-items:center}
+.L-home #room{min-height:590px}
+.mark{position:relative;z-index:-1;font-size:clamp(50px,17.2vw,104px);font-weight:800;line-height:1;letter-spacing:-.065em;margin:52px 0 0;padding:.06em .08em .1em 0;color:#f6cd8b;background:linear-gradient(180deg,#fff3dc 12%,#efb35d 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.say{position:relative;z-index:1;margin-top:auto;padding:0 20px max(16px,env(safe-area-inset-bottom));display:grid;gap:12px;width:100%;max-width:470px;text-align:center;justify-items:center}
+.lead{font-size:clamp(14.5px,4.3vw,17px);line-height:1.45;text-wrap:balance}
+.plaque{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;width:100%;border-radius:12px;padding:4px;outline:1.5px solid #7a3d1059;outline-offset:-7px;color:#43140a;background:linear-gradient(174deg,#ffe8bb,#e6a953 58%,#f7d191);box-shadow:inset 0 1px 0 #fffb,inset 0 0 0 1px #7a3d1040,0 18px 30px -20px #000}
+.plaque input{border:0!important;background:none!important;box-shadow:none!important;text-align:center;font:600 16px var(--fh),sans-serif;letter-spacing:-.03em;color:#43140a;min-height:50px;padding:0 4px;border-radius:7px}
+.plaque input::placeholder{color:#75431b;font-weight:450}.plaque input:focus{outline:2px solid #43140a;outline-offset:-3px}
+.L-home #room img{top:var(--gt,0px);height:calc(100% - var(--gt,0px) - var(--gb,0px))}
+.band{position:relative;z-index:1;padding:54px max(var(--pad),calc(50vw - 590px))}
+.band h2{font-size:clamp(26px,7.4vw,46px)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding:2px var(--pad) 14px;scroll-padding:var(--pad);scrollbar-width:none}
+.pic{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;flex:0 0 min(72vw,300px);scroll-snap-align:start;position:relative;aspect-ratio:3/4.15;border-radius:32px;overflow:hidden;color:var(--ink);background:radial-gradient(105% 72% at 50% 58%,var(--a),var(--b));transition:transform .25s}
+.pic:active{transform:scale(.98)}.pic img{position:absolute;inset:auto 0 0;width:100%;height:82%;object-fit:contain;object-position:50% 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pic:hover img{transform:scale(1.045)}
+.pic b{display:block;padding:22px 22px 0;font:600 22px/1.15 var(--fh),sans-serif;letter-spacing:-.03em}.pic span{display:block;padding:5px 22px 0;font-size:15px}
+.tale{display:grid;gap:18px}.tale article{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center}
+.tale .im{aspect-ratio:1;border-radius:28px;overflow:hidden;background:radial-gradient(90% 80% at 50% 55%,var(--a),var(--b));box-shadow:inset 0 0 0 1px var(--line)}.tale img{width:100%;height:100%;object-fit:contain;display:block}
+.tale p{margin-top:6px}
+.wire{height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='46'%3E%3Cpath d='M0 6Q45 34 90 12Q135 -8 180 6' fill='none' stroke='%23c98f4a' stroke-width='1.6'/%3E%3Cg fill='%23ffe2a6'%3E%3Ccircle cx='28' cy='24' r='10' fill-opacity='.18'/%3E%3Ccircle cx='28' cy='24' r='4.500'/%3E%3Ccircle cx='72' cy='24' r='10' fill-opacity='.18'/%3E%3Ccircle cx='72' cy='24' r='4.500'/%3E%3Ccircle cx='118' cy='9' r='10' fill-opacity='.18'/%3E%3Ccircle cx='118' cy='9' r='4.500'/%3E%3Ccircle cx='160' cy='8' r='10' fill-opacity='.18'/%3E%3Ccircle cx='160' cy='8' r='4.500'/%3E%3C/g%3E%3C/svg%3E") repeat-x 50% 0;position:relative;z-index:1}
+
+/* панель поруч із подарунком */
+.panel{position:relative;z-index:2;margin-top:calc(var(--rh) - 24px);min-height:calc(calc(100*var(--vh)) - var(--rh) + 24px);background:var(--panel);border-radius:32px 32px 0 0;padding:20px max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:22px;box-shadow:0 -1px 0 var(--line),0 -30px 50px -34px #0009}
+.panel>.legal{margin-top:auto}
+.L-gift .panel,.L-gift .top{display:none}
+.foot,.answers{position:sticky;bottom:0;z-index:3;margin:auto -20px 0;padding:26px 20px max(16px,env(safe-area-inset-bottom));background:linear-gradient(#0000,var(--panel) 26px);display:flex;gap:10px}
+.panel>.foot:last-child,.panel>.answers:last-child{margin-bottom:-20px}
+.foot .btn{flex:1}.foot .back{flex:none}
+.bulbs{width:100%;max-width:330px;height:auto;margin:-2px auto -10px;display:block;overflow:visible}
+.bulbs path{fill:none;stroke:var(--soft);stroke-width:1.4;opacity:.6}.bulbs circle{fill:var(--field);stroke:var(--soft);stroke-width:1.2;transition:fill .3s}.bulbs .on circle{fill:#ffd37c;stroke:#ffeab8}.bulbs .on .h{fill:#ffc95e;opacity:.28;stroke:none}.bulbs .h{fill:none;stroke:none}
+
+/* поля */
+.f{display:grid;gap:8px;font-weight:600;font-size:15px}
+input[type=text],input[type=password],input[type=datetime-local],textarea,select{width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:17px;padding:14px 16px;background:var(--field);font-size:17px;font-weight:450;transition:border-color .15s,box-shadow .15s}
+select option{background:var(--panel)}
+textarea{min-height:130px;resize:vertical;line-height:1.5;display:block}::placeholder{color:var(--soft);opacity:.85}
+input:focus,textarea:focus,select:focus{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 28%,transparent);outline:0}
+.bad{border-color:var(--err)!important}:root{--err:#ffb0a6}.err{color:var(--err);font-weight:600;font-size:14.5px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--field);border-radius:18px;padding:5px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg button{min-height:46px;border-radius:14px;font-weight:600;font-size:15px;line-height:1.2;padding:6px 8px;color:var(--soft);text-align:center}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.chip{min-height:46px;padding:6px 18px;border-radius:15px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:15px}
+.check{display:flex;gap:14px;align-items:flex-start;font-size:15.5px}.check input{width:26px;height:26px;accent-color:var(--ring);flex:none;margin:0}
+.box{background:var(--field);border-radius:24px;padding:18px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 9px}
+.tile{display:grid;gap:7px;font-size:14.5px;line-height:1.25;font-weight:600;text-align:center;align-content:start}
+.tile i{display:block;aspect-ratio:1/1.08;border-radius:22px;overflow:hidden;position:relative;background:radial-gradient(95% 80% at 50% 58%,var(--a),var(--b));box-shadow:inset 0 0 0 1px #ffffff26}
+.tiles .tile{letter-spacing:-.022em}.themes .tile{font-size:13.5px}.themes .tile i{aspect-ratio:1;border-radius:18px}
+.tile img{position:absolute;inset:6% 2% 2%;width:96%;height:94%;object-fit:contain}
+.tile[aria-pressed=true] i{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ring)}.tile .tag{position:absolute;right:5px;top:5px;font-style:normal;padding:1px 6px;font-size:11px}
+.phs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ph{aspect-ratio:1;border-radius:16px;overflow:hidden;position:relative;background:var(--field)}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;inset:0;display:flex;justify-content:flex-end;padding:4px}.ph button i{background:#1d0410;color:#fff;width:24px;height:24px;border-radius:50%;font:600 16px/23px Onest;text-align:center}
+.add{border:1.5px dashed var(--soft);display:grid;place-items:center;font-size:26px;font-weight:300;cursor:pointer}
+
+/* подарунок і лист */
+.gift{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:max(64px,calc(9*var(--vh))) 22px max(28px,calc(5*var(--vh)));pointer-events:none;transition:opacity .45s}.gift button{pointer-events:auto}
+.gift>div{display:grid;gap:6px;justify-items:center;width:100%;max-width:560px}.gift h1{font-size:clamp(22px,6.2vw,36px)}
+.gift .btn{min-width:min(100%,300px);min-height:64px;font-size:18px}
+.gift.bye{opacity:0}
+.to{font:600 34px/1 Caveat,cursive;color:var(--accent)}.gift .to{font-size:40px;color:inherit}
+.letter{gap:20px}.letter>h1{font-size:clamp(27px,7.8vw,38px)}
+.txt{font-size:18px;line-height:1.6;white-space:pre-wrap;text-wrap:pretty}
+.meet{display:grid;grid-template-columns:auto 1fr;align-items:center;border-radius:22px;color:#43140a;--cut:104px;background:linear-gradient(174deg,#fff1d8,#ffdca8);-webkit-mask:radial-gradient(circle 10px at var(--cut) 0,#0000 95%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at var(--cut) 100%,#0000 95%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 10px at var(--cut) 0,#0000 95%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at var(--cut) 100%,#0000 95%,#000) bottom/100% 51% no-repeat}
+.day{width:105px;text-align:center;padding:14px 6px;font-size:14.5px;line-height:1.3;border-right:2px dashed #c98f4a80}.day b{display:block;font:700 38px/1.05 var(--fh),sans-serif;letter-spacing:-.05em;color:#b3172f}
+.meet>div:last-child{padding:14px 18px}.meet h3{font-size:16px;margin-bottom:3px}
+.pers{background:#fff8ec;color:#5b1226;border-radius:14px;padding:20px;font:500 25px/1.25 Caveat,cursive;white-space:pre-wrap;transform:rotate(-1deg);box-shadow:0 18px 30px -20px #000b}
+.sign{font:600 34px/1 Caveat,cursive;color:var(--accent);justify-self:end;align-self:flex-end}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:8px 24px 18px;scrollbar-width:none;flex:none}
+.shots figure{margin:0;flex:0 0 72%;background:#fffaf2;padding:9px 9px 36px;box-shadow:0 18px 30px -18px #000b;scroll-snap-align:center;rotate:-1.4deg}.shots figure:nth-child(even){rotate:1.2deg}.shots figure:only-child{flex-basis:86%;margin:auto}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.answers{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:639px),(max-width:899px) and (min-height:521px){.answers.line{display:flex;gap:8px}.line .btn.yes{flex:1.2;min-height:62px;border-radius:20px;padding-inline:6px}.line .two{flex:1.55;grid-template-columns:1.5fr 1fr;gap:8px}.line .two .btn{min-height:62px;font-size:16px;padding-inline:4px}}
+.answers .yes{font:700 23px var(--fh),sans-serif;letter-spacing:-.03em;min-height:70px;border-radius:24px}.answers .two .btn{background:color-mix(in srgb,var(--panel) 88%,var(--ink));padding-inline:8px}
+.no{white-space:nowrap;transition:transform .32s cubic-bezier(.2,1.7,.4,1)}
+.pv{position:fixed;inset:0 0 auto;z-index:9;background:#1d0410e8;color:#fff3e8;padding:4px 14px;font-size:14.5px;text-align:center}.pv .link{margin-left:12px;text-decoration-color:#fff8}
+.mute{position:fixed;left:14px;top:14px;z-index:6;width:48px;height:48px;border-radius:50%;background:#fff3e8;color:#43140a;display:grid;place-items:center;box-shadow:0 10px 20px -10px #0009}
+.mute[hidden]{display:none}
+.seal2{border-radius:22px;padding:20px;width:100%;font:600 17px var(--fh),sans-serif;letter-spacing:-.02em;text-align:center;color:#fff;background:linear-gradient(170deg,#f13d66,#a80f38);box-shadow:inset 0 1px 0 #ffffff70,0 18px 30px -20px #000}
+.love{position:fixed;inset:0;z-index:20;display:grid;place-content:center;text-align:center;color:#fff;transition:.5s ease-in}.love svg{width:min(88vw,460px);filter:drop-shadow(0 30px 40px #0008)}.love.out{opacity:0;transform:scale(1.35);pointer-events:none}
+
+/* списки, ціни, оплата */
+.it{border-radius:28px;background:var(--panel);overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line)}
+.it>header{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}.it .im{height:124px;background:radial-gradient(95% 80% at 50% 58%,var(--a),var(--b))}.it .im img{width:100%;height:100%;object-fit:contain;display:block}
+.it .in{padding:6px 18px 16px}.g{padding:14px 0;border-bottom:1.5px solid var(--line);display:grid;gap:6px}
+.st{font-weight:700}.st.yes{color:#9be8b4}.st.no{color:#ffb0a6}.st.maybe{color:#ffd592}
+.price{display:flex;flex-direction:column;gap:12px;border-radius:30px;padding:26px 24px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line);width:100%}
+.price strong{font:700 38px/1 var(--fh),sans-serif;letter-spacing:-.05em}.price strong small{font:500 16px Onest;letter-spacing:0}
+.price.best{color:#43140a;background:linear-gradient(170deg,#ffecc6,#eeb35e);--soft:#6b3413;--line:#43140a30}.price.best .btn{color:#fff3e8;background:#43140a}
+.price ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15.5px}.price li{padding-left:28px;position:relative}.price li::before{content:"";position:absolute;left:3px;top:.42em;width:11px;height:6px;border:solid currentColor;border-width:0 0 2.5px 2.5px;rotate:-45deg}
+.price ul{margin-bottom:8px!important}.price .btn{margin-top:auto}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.opt{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:center;width:100%;border-radius:22px;padding:17px 18px;background:var(--field);box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .15s}
+.opt::before{content:"";width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--soft)}
+.opt[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ring)}.opt[aria-pressed=true]::before{box-shadow:inset 0 0 0 7px var(--ring)}
+.opt b{font-weight:650;font-size:17px;display:block}.opt .sum{font:600 18px var(--fh),sans-serif;letter-spacing:-.03em}
+.marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.marks span{border-radius:8px;background:#fff8ec;color:#3b1a12;padding:4px 9px;font-size:13px;font-weight:700}
+.big{font:600 23px/1.2 var(--fh),sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+.doc h3{margin-top:14px}.doc ul{margin:0;padding-left:20px}
+.qr{width:100%;max-width:360px;margin:auto;display:block;border-radius:24px}
+.page{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:84px 20px 40px;min-height:calc(100*var(--vh))}.page.w{max-width:1180px}
+.page>h1{font-size:clamp(30px,8.4vw,46px)}
+.tblw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:14px 16px 14px 0;border-bottom:1.5px solid var(--line);vertical-align:middle}th{color:var(--soft);font-weight:550}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px}.nums b{display:block;font:600 28px/1.2 var(--fh),sans-serif;letter-spacing:-.04em}
+.set{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--ring)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#toast{position:fixed;left:16px;right:16px;bottom:120px;z-index:60;display:grid;justify-items:center;gap:8px;pointer-events:none}
+#toast div{background:#fff3e8;color:#34091d;border-radius:18px;padding:13px 20px;font-weight:600;font-size:15px;max-width:460px;box-shadow:0 20px 40px -14px #000c}
+@media(prefers-reduced-motion:no-preference){
+:root{transition:--a .45s,--b .45s,--panel .45s,--ink .45s,--soft .45s,--accent .45s}body{transition:--cx 1s}
+.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{transform:scale(.7);opacity:0}}
+.in{animation:in .7s cubic-bezier(.2,.85,.25,1) both}@keyframes in{from{transform:translateY(60px);opacity:0}}
+.gift>div{animation:pop .8s .15s cubic-bezier(.2,1.1,.4,1) both}
+.beat{animation:beat 1.2s ease-in-out infinite}@keyframes beat{0%,55%,100%{transform:scale(1)}15%{transform:scale(1.07)}42%{transform:scale(1.045)}}
+.spin{animation:sp 1s linear infinite}@keyframes sp{to{rotate:360deg}}
+#room canvas{animation:fade .6s backwards}@keyframes fade{from{opacity:0}}}
+@media(max-width:639px),(max-width:899px) and (min-height:521px){.L-side #room img{height:var(--rh)}.L-letter{--rh:calc(46*var(--vh))}.L-plate{--rh:calc(34*var(--vh))}.L-plate .top{background:linear-gradient(var(--b),#0000)}}
+@media(min-width:900px),(min-width:640px) and (max-height:520px){
+:root{--pad:32px;--pw:min(560px,45vw)}
+.L-side{--cx:27%}.L-home{--cx:74%}
+.L-side .top{right:calc(var(--pw) + 24px)}
+.panel{width:var(--pw);margin:22px 22px 22px auto;min-height:calc(calc(100*var(--vh)) - 44px);border-radius:36px;padding:32px 40px 28px;box-shadow:inset 0 0 0 1px var(--line),0 50px 90px -50px #000}
+.foot,.answers{margin-inline:-40px;padding-inline:40px;border-radius:0 0 36px 36px}.panel>.foot:last-child,.panel>.answers:last-child{margin-bottom:-28px;padding-bottom:28px}
+.shots{margin-inline:-40px;padding-inline:44px}.shots figure{flex-basis:56%}.shots figure:only-child{flex-basis:70%}
+.letter{justify-content:center}.letter .answers,.letter .foot{margin-top:0}
+.L-gift{--cx:28%}.L-open{--cx:50%}
+.L-side #room img,.L-gift #room img{width:56%}.L-home #room img{left:48%;width:52%}
+.gift{inset:0 5vw 0 54vw;padding:0;justify-content:center;align-items:flex-start;text-align:left;gap:34px}.gift>div{justify-items:start;gap:12px}.gift h1{font-size:clamp(34px,3.5vw,54px)}.gift .to{font-size:clamp(50px,4.6vw,70px)}
+.hero{height:max(620px,min(calc(100*var(--vh)),900px));align-items:flex-start;justify-content:center;padding-left:max(32px,calc(50vw - 590px))}.L-home #room{height:max(620px,min(calc(100*var(--vh)),900px))}
+.mark{font-size:clamp(84px,10.4vw,164px);margin:0 0 0 -.05em}
+.say{margin:26px 0 0;padding:0;text-align:left;justify-items:start;gap:18px;width:min(470px,38vw)}.lead{font-size:20px;margin-bottom:4px}.say .btn{width:auto}
+.band{padding-block:80px}.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible;margin:0;padding:0}.pic{width:100%;aspect-ratio:1/1.16}.pic b{font-size:25px;padding:28px 28px 0}.pic span{padding-inline:28px;font-size:16px}
+.tale{grid-template-columns:repeat(3,1fr);gap:22px}.tale article{grid-template-columns:1fr;align-content:start}.tale .im{aspect-ratio:1/.94;border-radius:32px}
+.page{padding-top:110px}h2{font-size:27px}
+}
+/* телефон, повернутий боком */
+@media(min-width:640px) and (max-height:520px){.hero,.L-home #room{height:440px;min-height:0}.mark{font-size:clamp(60px,10.4vw,110px)}.lead{font-size:16px}.say{gap:12px;margin-top:16px}.panel{padding:22px 24px 18px;margin:12px 12px 12px auto;min-height:calc(calc(100*var(--vh)) - 24px)}.foot,.answers{margin-inline:-24px;padding-inline:24px}.panel>.foot:last-child,.panel>.answers:last-child{margin-bottom:-18px;padding-bottom:18px}.gift{gap:18px}.gift h1{font-size:28px}.gift .to{font-size:42px}.shots{margin-inline:-24px}.letter{gap:14px}.letter>h1{font-size:25px}.answers.line{display:flex;gap:8px}.line .btn.yes{flex:1.2;min-height:56px;border-radius:18px;padding-inline:6px}.line .two{flex:1.55;grid-template-columns:1.5fr 1fr;gap:8px}.line .two .btn{min-height:56px;font-size:16px;padding-inline:4px}}
+
+.swapin>*{animation:soft .35s both}@keyframes soft{from{opacity:0}}
+.btn.sm.lookb{position:absolute;left:max(14px,3vw);top:9px;z-index:8;min-height:40px;font-size:14px!important;background:#fff;color:#2b1030;box-shadow:0 10px 26px -8px #0008}
+/* вибір вигляду */
+.cols3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.lookc{display:grid;grid-template-rows:auto 1fr auto;gap:0;border-radius:26px;overflow:hidden;text-align:center;color:#fff;min-height:430px;transition:transform .2s}.lookc:hover{transform:translateY(-4px)}
+.lookc strong{font-size:46px;line-height:1;padding:24px 10px 0}.lookc img{width:100%;height:250px;object-fit:contain}.lookc span{display:grid;gap:4px;padding:14px 18px 20px;font-size:15px;line-height:1.4;background:#0003}.lookc b{font-size:17px}
+.lookc[aria-pressed=true]{outline:4px solid var(--ring);outline-offset:4px}
+.lookc[data-c=door]{background:#15594a}.lookc[data-c=door] strong{font:900 64px/1 "Sofia Sans Extra Condensed"}
+.lookc[data-c=kiss]{background:#ff6fab;color:#3b0726}.lookc[data-c=kiss] strong{font-family:"Dela Gothic One";color:#fff;-webkit-text-stroke:0}.lookc[data-c=kiss] span{background:#fff}
+.lookc[data-c=dome]{background:radial-gradient(circle at 50% 45%,#8a1a3e,#2d0718)}.lookc[data-c=dome] strong{font:800 40px/1.2 Unbounded;color:#f6cd8b}
+
+:root{--fh:Unbounded}
+/* «Тук-тук»: фасад, емальовані таблички */
+[data-look=door]{--fh:"Sofia Sans Extra Condensed"}
+[data-look=door] :is(h1,h2,h3){font-weight:800;letter-spacing:-.005em;line-height:1.02}
+[data-look=door] h1{font-size:clamp(36px,10vw,50px)}[data-look=door] h2{font-size:32px}[data-look=door] h3{font-size:24px}[data-look=door] .band h2{font-size:clamp(40px,11vw,68px)}
+[data-look=door] #bg{background:repeating-linear-gradient(#0000 0 46px,#00000014 46px 49px),linear-gradient(var(--a),var(--b))}
+[data-look=door] .mark{font-size:min(calc(150vw/var(--n)),150px);font-weight:900;letter-spacing:-.02em;color:#fff;background:none;-webkit-text-fill-color:currentColor;margin-top:44px;padding:0;text-shadow:0 3px 0 #0004}
+[data-look=door] :is(.btn,.chip,.seg,.seg button,.box,.price,.it,.opt,.pic,.tile i,.ph,.im,input,textarea,select){border-radius:10px}
+[data-look=door] .btn{font:800 23px/1.1 var(--fh);letter-spacing:.005em;box-shadow:inset 0 0 0 3px var(--b1),inset 0 0 0 5px color-mix(in srgb,var(--bink) 55%,transparent),0 12px 22px -14px #000b;background:var(--b1)}[data-look=door] .btn.sm{font-size:20px}
+[data-look=door] .btn.alt{background:var(--field);box-shadow:inset 0 0 0 2px var(--line)}[data-look=door] .btn[disabled]{background:var(--field);box-shadow:inset 0 0 0 2px var(--line)}
+[data-look=door] .price.best .btn{background:#43140a;box-shadow:none}
+[data-look=door] .plaque{background:#1f3f9e;color:#fff;border-radius:10px;outline-color:#fff;box-shadow:0 14px 24px -16px #000}[data-look=door] .plaque input{color:#fff;font:700 24px var(--fh);letter-spacing:0}[data-look=door] .plaque input::placeholder{color:#d5defd}[data-look=door] .plaque input:focus{outline-color:#fff}[data-look=door] .plaque path{fill:#ff6b7f}
+[data-look=door] .panel{border-radius:14px 14px 0 0}[data-look=door] .brand{font-size:28px;font-weight:900;letter-spacing:0}
+[data-look=door] .pic b{font:800 34px/1 var(--fh);letter-spacing:0}[data-look=door] .pic{background:linear-gradient(var(--a),var(--b))}
+[data-look=door] :is(.day b,.price strong,.answers .yes,.big,.opt .sum,.nums b,.seal2){font-family:var(--fh);letter-spacing:0;font-weight:800}[data-look=door] .day b{font-size:54px}[data-look=door] .price strong{font-size:56px}[data-look=door] .answers .yes{font-size:34px}
+[data-look=door] .wire{display:none}[data-look=door] .bulbs{display:none}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:7px;border-radius:9px;background:var(--line)}.dots .on{background:var(--ring)}
+[data-look=dome] .dots{display:none}
+/* «Цьом»: наліпки */
+[data-look=kiss]{--fh:"Dela Gothic One"}
+[data-look=kiss] body{font-family:Rubik,system-ui,sans-serif}
+[data-look=kiss] :is(h1,h2,h3){font-weight:400;letter-spacing:-.02em;line-height:1.16}[data-look=kiss] h1{font-size:clamp(25px,7vw,34px)}[data-look=kiss] h3{font-size:18px}
+[data-look=kiss] #bg{background:radial-gradient(#ffffff30 22%,#fff0 24%) 0 0/26px 26px,radial-gradient(#ffffff30 22%,#fff0 24%) 13px 13px/26px 26px,linear-gradient(var(--a),var(--b))}
+[data-look=kiss] .mark{font-size:min(calc(104vw/var(--n)),130px);font-weight:400;letter-spacing:-.03em;color:#fff;background:none;-webkit-text-fill-color:currentColor;margin-top:50px;padding:0;rotate:-4deg;filter:drop-shadow(0 5px 0 #7a0b35)}
+[data-look=kiss] .btn{border-radius:99px;font-weight:750;background:var(--b1);box-shadow:0 0 0 4px #fff,0 12px 18px -6px #0005}[data-look=kiss] .btn.alt{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}[data-look=kiss] .btn[disabled]{background:var(--field);box-shadow:inset 0 0 0 2px var(--line)}
+[data-look=kiss] .plaque{background:#fff;border-radius:99px;outline:0;box-shadow:0 12px 18px -8px #0005}[data-look=kiss] .plaque input{font:700 17px Rubik;letter-spacing:0}[data-look=kiss] .plaque input::placeholder{color:#7a5566;font-weight:500}[data-look=kiss] .plaque input:focus{border-radius:99px}
+[data-look=kiss] .pic{border:6px solid #fff;box-shadow:0 14px 22px -10px #0006;background:var(--a)}[data-look=kiss] .pic:nth-child(odd){rotate:-1.5deg}[data-look=kiss] .pic:nth-child(even){rotate:1.2deg}[data-look=kiss] .pic b{font-weight:400;font-size:21px}[data-look=kiss] .gal{padding-block:14px 26px}
+[data-look=kiss] .tale .im{border:5px solid #fff;box-shadow:0 10px 16px -8px #0006;background:var(--a)}[data-look=kiss] .price{border:5px solid #fff;box-shadow:0 14px 22px -12px #0006}
+[data-look=kiss] :is(.day b,.price strong,.answers .yes,.big,.opt .sum,.nums b,.seal2){font-weight:400}[data-look=kiss] .wire,[data-look=kiss] .bulbs{display:none}[data-look=kiss] .gift h1{font-size:clamp(23px,6.4vw,38px)}
+[data-look=kiss] .brand{font-weight:400}
+[data-look=door] .mark{z-index:1}[data-look=door] .btn.sm.lookb{font-size:18px!important}
+[data-look=door] .line .two .btn{font-size:22px}
+@media(max-width:639px){[data-look] .mark{margin-top:58px}}
+
+.quick{display:flex;flex-wrap:wrap;gap:10px}.quick button{min-height:50px;padding:10px 18px;border-radius:18px;background:var(--panel);color:var(--ink);font-weight:650;font-size:16px;line-height:1.25;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .15s}.quick button:hover{transform:translateY(-2px)}
+[data-look=door] .quick button{border-radius:10px;font:700 22px/1.1 var(--fh)}[data-look=kiss] .quick button{border-radius:99px;box-shadow:0 0 0 3px #fff}
+.optrow{display:grid;grid-template-columns:1fr 56px;gap:8px}.optrow .btn{padding:0;font-size:24px}.chip.small{font-size:14px;text-align:left;line-height:1.3}
+.voice{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;background:var(--field);border-radius:99px;padding:7px 22px 7px 7px;box-shadow:inset 0 0 0 1.5px var(--line)}.play{width:54px;height:54px;border-radius:50%;background:var(--b1);color:var(--bink);display:grid;place-items:center}
+.wave{display:flex;align-items:center;gap:3px;height:34px}.wave b{flex:1;border-radius:9px;background:var(--accent);opacity:.75}
+@media(prefers-reduced-motion:no-preference){.voice.on .wave b{animation:wv .7s ease-in-out infinite alternate}.voice.on .wave b:nth-child(3n){animation-delay:-.3s}.voice.on .wave b:nth-child(3n+1){animation-delay:-.55s}@keyframes wv{to{transform:scaleY(.4)}}}
+.quote{border-radius:12px;background:var(--field);padding:10px 14px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="room" role="img"><img alt="" hidden></div>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="catalog.js"></script>
+<script>window.SITE={"pages":true,"url":"https://trubaevd1-sys.github.io/musical-journey/","repo":"trubaevd1-sys/musical-journey","look":"dome","brand":"Хоп!"};</script>
+<script>
+'use strict';
+/* ───────── основа ───────── */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lite = calm || (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 3;
+if (lite) document.documentElement.classList.add('lite');
+async function api(method, url, body) {
+  if (LOCAL) return (WEB ? Web.call : Local)(method, url, body);
+  let r;
+  try { r = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body && JSON.stringify(body) }); }
+  catch { throw new Error('Немає зв\'язку із сервером. Перевір інтернет.'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || 'Щось пішло не так.'), { status: r.status });
+  return j;
+}
+function toast(t) { const d = document.createElement('div'); d.className = 'pop'; d.textContent = t; $('#toast').append(d); setTimeout(() => d.remove(), 4200); }
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  toast('Скопійовано');
+}
+const pad = n => String(n).padStart(2, '0');
+const localIso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const niceWhen = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }) + ' о ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const niceDay = t => new Date(t).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
+const niceCard = n => String(n).replace(/(\d{4})(?=\d)/g, '$1 ');
+
+/* ───────── вигляди сайту: назва, слова й кольори ───────── */
+const SITE = window.SITE || {}, WEB = !!SITE.pages, FILE = !WEB && !/^https?:$/.test(location.protocol), LOCAL = WEB || FILE;
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { throw new Error('У браузері скінчилося місце. Прибери кілька фото.'); } } };
+const LOOKS = {
+  door: { brand: 'Тук-тук', head: 'Sofia Sans Extra Condensed', kind: 'Двері, у які стукають', about: 'Гість стукає тричі, двері відчиняються, а за ними зайчики.', taps: 3,
+    lead: 'Запрошення, у яке треба постукати. За дверима гостя чекають зайчики й твій лист.', gift: f => `${f} чекає на тебе за дверима`, go: ['Постукати', 'Ще раз', 'І ще раз'], sms: 'Постукай, тут для тебе запрошення', closed: 'Зачинені двері з табличкою імен', at: 'у кімнаті',
+    tale: [['wrap-gold', 'gold', 'Двері з іменами', 'На табличці імена вас обох, а за дверима хтось шарудить.'], ['type-propose', 'sakura', 'Тук, тук, тук', 'Після третього стуку двері відчиняються, грає музика, зайчики оживають.'], ['mood-yes', 'sunset', 'Серце вибухає на «так»', 'Відповідь одразу приходить тобі. На «ні» зайчик плаче під дощем.']], perk: 'Зайчики за дверима й імена на табличці', end: 'Хтось чекає, поки ти постукаєш' },
+  kiss: { brand: 'Цьом', head: 'Dela Gothic One', kind: 'Яскраві наліпки', about: 'Гість надуває серце, воно лускає, і вистрибують зайчики.', taps: 3,
+    lead: 'Запрошення-наліпка: гість надуває серце, воно лускає, а всередині зайчики й твій лист.', gift: f => `${f} дарує тобі серце. Надуй його!`, go: ['Надути серце', 'Сильніше', 'Ще трішки!'], sms: 'Надуй серце, всередині запрошення', closed: 'Велике серце з вашими іменами', at: '',
+    tale: [['wrap-hearts3d', 'hearts3d', 'Серце з іменами', 'Росте з кожним дотиком і ось-ось лусне.'], ['type-propose', 'sakura', 'Лусь!', 'Вискакують зайчики, грає музика, з\'являється твій лист.'], ['mood-yes', 'sunset', 'Стрибки на «так»', 'Відповідь одразу приходить тобі. На «ні» зайчик плаче під дощем.']], perk: 'Зайчики-наліпки та імена на підставці', end: 'Кому сьогодні цьом?' },
+  dome: { brand: 'Підемо?', head: 'Unbounded', kind: 'Подарунок під куполом', about: 'Гість розв\'язує стрічку, і під скляним куполом оживають зайчики.', taps: 1,
+    lead: 'Запрошення на побачення, каву чи свято, яке гість розпаковує, як подарунок.', gift: f => `${f} має для тебе подарунок`, go: ['Розв\'язати стрічку'], sms: 'Маю для тебе подарунок', closed: 'Подарунок під стрічкою', at: 'під скляним куполом',
+    tale: [['wrap-gold', 'gold', 'Подарунок із бантом', 'На табличці ваші імена, а під папером хтось ворушиться.'], ['type-propose', 'sakura', 'Стрічка розв\'язується', 'Вмикається гірлянда, грає музична скринька, зайчики оживають.'], ['mood-yes', 'sunset', 'Купол злітає на «так»', 'Вибухає серце, і відповідь приходить тобі. На «ні» зайчик плаче під дощем.']], perk: 'Зайчики під куполом та імена на табличці', end: 'Хтось уже чекає на твоє «підемо?»' },
+};
+const trial = !WEB && new URLSearchParams(location.search).get('look');
+const LK = LOOKS[trial] ? trial : LOOKS[SITE.look] ? SITE.look : FILE && LOOKS[store.get('look')] ? store.get('look') : 'door', WD = LOOKS[LK];
+const BRAND = (trial ? '' : FILE ? store.get('brand') : SITE.brand) || WD.brand;
+document.documentElement.dataset.look = LK; document.title = BRAND;
+const im = n => window.IMG?.[LK + '/' + n] || `img/${LK}/${n}.webp`, photo = (p, v) => /^data:/.test(p) ? p : (v ? '/voice/' : '/photo/') + p;
+const PAL = {
+  dome: {},
+  door: {
+    morning: { a: '#ffd879', b: '#f3b03f', panel: '#fffaf0', ink: '#3a1a10', soft: '#76492f', accent: '#bf2c1c', btn: ['#de4029', '#c5301b'] },
+    sunset: { dark: 1, a: '#dd6a4a', b: '#a93a2c', panel: '#5d1730', soft: '#f7c9b8', accent: '#ffc078' },
+    lavender: { a: '#dccfff', b: '#ab94f0', panel: '#fcfaff', ink: '#2b1551', soft: '#5f4a88', accent: '#6a2bc7', btn: ['#7638d2', '#5f23b8'] },
+    night: { dark: 1, a: '#2c41a3', b: '#141d58', panel: '#121a4c', soft: '#bfc8f4', accent: '#ffcb4d' },
+    sakura: { a: '#ffcfdb', b: '#ff9fb8', panel: '#fffbfc', ink: '#431026', soft: '#7c4358', accent: '#bd1f55', btn: ['#cf2a5e', '#b31c4d'] },
+    gold: { dark: 1, a: '#1f6f5a', b: '#0b3a30', panel: '#0a2f27', soft: '#b5d6c8', accent: '#f5c96f' },
+    hearts3d: { a: '#ffa3bb', b: '#f76d92', panel: '#fff8fa', ink: '#480a20', soft: '#7e3850', accent: '#c30f42', btn: ['#d3174d', '#b50d3c'] },
+    space3d: { dark: 1, a: '#5a35b8', b: '#1a0c49', panel: '#22104f', soft: '#cebdf6', accent: '#7fe6ff' },
+  },
+  kiss: {
+    morning: { a: '#ffd83d', b: '#ffbe0b', panel: '#fffdf3', ink: '#2b1030', soft: '#6b4a5e', accent: '#d61a52', btn: ['#e2245c', '#e2245c'] },
+    sunset: { a: '#ff9a5c', b: '#ff6b3d', panel: '#fff8f2', ink: '#2f0c1c', soft: '#774455', accent: '#c4163f', btn: ['#cf1b47', '#cf1b47'] },
+    lavender: { a: '#c4adff', b: '#a386ff', panel: '#fcfaff', ink: '#1f0d45', soft: '#5b4688', accent: '#6a21d6', btn: ['#6a21d6', '#6a21d6'] },
+    night: { dark: 1, a: '#3d4fe8', b: '#2230b4', panel: '#1a2288', soft: '#cdd3ff', accent: '#ffe14d' },
+    sakura: { a: '#ffb3d1', b: '#ff8dbb', panel: '#fffafc', ink: '#3d0a28', soft: '#7c4360', accent: '#c4155e', btn: ['#cf1d68', '#cf1d68'] },
+    gold: { dark: 1, a: '#f0385c', b: '#cf1541', panel: '#94102f', soft: '#ffd3da', accent: '#ffe14d' },
+    hearts3d: { a: '#ff9cc8', b: '#ff6fab', panel: '#fff8fb', ink: '#3b0726', soft: '#7b3a5a', accent: '#c20e55', btn: ['#cd1460', '#cd1460'] },
+    space3d: { dark: 1, a: '#7440f0', b: '#4718bd', panel: '#330f8c', soft: '#dccfff', accent: '#7df0ff' },
+  },
+}[LK];
+/* ───────── робота без сервера: файл відкрито подвійним кліком ───────── */
+const Local = (() => {
+  const C = window.CATALOG, st = () => JSON.parse(store.get('pidemo') || '{"invites":[]}'), save = s => store.set('pidemo', JSON.stringify(s)), rid = () => Math.random().toString(36).slice(2, 12);
+  const no = m => { throw new Error(m); }, off = 'Це працює, коли сайт запущено на сервері. Тут пробний режим.';
+  return async (method, url, b = {}) => {
+    const s = st(); let m;
+    if (url === '/api/me') return { user: null, invites: s.invites, payments: [], unread: 0, canLook: true, config: { types: C.TYPES, themes: C.THEMES, max: C.MAX, pay: {}, price_single: '20', price_week: '49', price_month: '99', card_number: '', owner_name: '', support_contact: '', link_days: '0' } };
+    if (url === '/api/text') { const l = C.TEXTS[b.type][b.tone], o = l.filter(t => t !== b.not); return { text: o[Math.random() * o.length | 0] || l[0] }; }
+    if (url === '/api/invites') { const id = rid(), { guests, ...data } = b.data; s.invites.unshift({ id, type: data.type, kind: 'free', status: 'active', created: Date.now(), data: { ...data, photos: b.photos || [], voice: b.voice || '' }, guests: guests.map(g => ({ id: rid(), name: g.name, letter: g.letter, seen: 1 })) }); save(s); return { id }; }
+    if (method === 'DELETE') { s.invites = s.invites.filter(i => i.id !== url.split('/').pop()); save(s); return { ok: true }; }
+    if ((m = /^\/api\/i\/(\w+)$/.exec(url))) { for (const i of s.invites) { const g = i.guests.find(g => g.id === m[1]); if (g) return { ...i.data, owner: true, guest: { name: g.name, letter: g.letter }, hasSecret: !!i.data.secret, answer: null }; } no('Такого запрошення немає в цьому браузері.'); }
+    if (url === '/api/look') { store.set('look', b.look); store.set('brand', b.brand); return { ok: true }; }
+    if (url === '/api/seen') return { ok: true };
+    no(off);
+  };
+})();
+/* якщо сервер запущено, переходимо на справжній сайт */
+const toServer = async () => { for (const h of ['http://localhost:3000']) try { const j = await (await fetch(h + '/api/ping', { signal: AbortSignal.timeout(1200) })).json(); if (j.app === 'pidemo') { location.replace(h + '/' + location.hash); return true; } } catch {} return false; };
+/* ───────── GitHub Pages: сервера немає ─────────
+   Запрошення й відповідь передаються в самому посиланні, а ціни, картка й видані доступи лежать у access.json (гілка access). */
+const Web = (() => {
+  const C = window.CATALOG, DAY = 864e5, KEY = 'zavitay', CACHE = 'zavitay-access', FILE_ = 'access.json', BR = 'access';
+  const DEF = { price_single: '20', price_week: '49', price_month: '99', card_number: '', card_owner: '', owner_name: '', support_contact: '', link_days: '0' };
+  const st = () => ({ invites: [], payments: [], answers: {}, free: 0, ...JSON.parse(store.get(KEY) || '{}') }), save = s => store.set(KEY, JSON.stringify(s));
+  const no = m => { throw new Error(m); }, need = (x, m) => x || no(m), str = (v, n) => String(v ?? '').trim().slice(0, n), has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', rnd = (n, a = AB.toLowerCase()) => Array.from(crypto.getRandomValues(new Uint32Array(n)), x => a[x % a.length]).join('');
+  const PRE = { single: '1', week: '7', month: '30' };
+  /* код оплати: 1- разове, 7- тиждень, 30- місяць; схожі українські літери виправляємо */
+  const parse = v => { const s = String(v || '').toUpperCase().replace(/[АВЕКМНРСТХУ]/g, c => 'ABEKMHPCTXY'['АВЕКМНРСТХУ'.indexOf(c)]).replace(/[^A-Z0-9]/g, ''), m = /^(30|7|1)([A-HJKMNP-Z2-9]{8})$/.exec(s); return m && { code: m[1] + '-' + m[2], product: Object.keys(PRE).find(k => PRE[k] === m[1]) }; };
+  const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('zavitay:' + s)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
+
+  /* стислі дані в посиланні */
+  const pipe = async (u8, S) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new S('deflate-raw'))).arrayBuffer());
+  const pack = async o => { let b = new TextEncoder().encode(JSON.stringify(o)), k = 'j'; if (window.CompressionStream) try { b = await pipe(b, CompressionStream); k = 'z'; } catch {} let s = ''; for (const c of b) s += String.fromCharCode(c); return k + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unpack = async t => {
+    try { let b = Uint8Array.from(atob(t.slice(1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); if (t[0] === 'z') { if (!window.DecompressionStream) no('old'); b = await pipe(b, DecompressionStream); } const o = JSON.parse(new TextDecoder().decode(b)); if (o && typeof o === 'object') return o; } catch (e) { if (e.message === 'old') no('Цей браузер застарий. Онови його або відкрий посилання в іншому.'); }
+    no('Посилання скопійовано не повністю. Попроси надіслати його ще раз.');
+  };
+  const isWhen = w => /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(w) && !isNaN(new Date(w));
+  /* посилання може змінити будь-хто, тож беремо лише відомі поля */
+  function clean(d, full) {
+    const T = has(C.TYPES, d.type) && C.TYPES[d.type]; need(T, 'Обери тип запрошення.');
+    const M = C.MAX, o = { type: d.type, from: str(d.from, M.name), text: str(d.text, M.text), photos: [], voice: '' };
+    o.whenBy = T.guestPicks && d.whenBy === 'guest' ? 'guest' : 'me'; o.placeBy = T.guestPicks && d.placeBy === 'guest' ? 'guest' : 'me';
+    o.when = o.whenBy === 'me' ? str(d.when, 16) : ''; o.place = o.placeBy === 'me' ? str(d.place, M.place) : '';
+    need(o.from && o.text && (o.whenBy === 'guest' || isWhen(o.when)) && (o.placeBy === 'guest' || o.place), 'У запрошенні бракує даних.');
+    o.ask = str(d.ask, M.ask); o.question = str(d.question, M.question);
+    o.options = ['birthday', 'propose'].includes(d.type) || !Array.isArray(d.options) ? [] : [...new Set(d.options.map(x => str(x, M.option)).filter(Boolean))].slice(0, M.options);
+    o.theme = has(C.THEMES, d.theme) && (full || C.THEMES[d.theme] === 'base') ? d.theme : 'morning';
+    o.noMode = full && C.NO_MODES.includes(d.noMode) ? d.noMode : 'plain'; o.secret = full && T.romantic ? str(d.secret, M.secret) : '';
+    return o;
+  }
+
+  /* доступи й налаштування */
+  let A = (() => { try { return JSON.parse(store.get(CACHE)) || {}; } catch { return {}; } })(), last = 0;
+  const raw = () => `https://raw.githubusercontent.com/${SITE.repo}/${BR}/${FILE_}`, gh = () => `https://api.github.com/repos/${SITE.repo}/contents/${FILE_}`;
+  const keepA = j => { if (!j || typeof j !== 'object' || !j.settings || (j.v || 0) < (A.v || 0)) return; A = j; // старіша копія не скасовує щойно виданий доступ
+    try { store.set(CACHE, JSON.stringify(j)); } catch {} };
+  /* fresh: одразу після видачі доступу; звичайна адреса оновлюється із затримкою до 5 хвилин */
+  async function pull(fresh) {
+    if (!fresh && Date.now() - last < 5e4) return; last = Date.now();
+    const get = async (u, h) => { const r = await fetch(u, { headers: h, cache: 'no-store', signal: AbortSignal.timeout(6000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+    try { keepA(fresh ? await get(gh() + '?ref=' + BR, { Accept: 'application/vnd.github.raw+json' }) : await get(raw())); }
+    catch { if (fresh) try { keepA(await get(raw())); } catch {} }
+  }
+  const conf = () => ({ ...DEF, ...(A.settings || {}) });
+  async function settle() {
+    const s = st(), g = A.grants || {}; let ch = 0;
+    for (const p of s.payments) { const x = p.code && g[await sha(p.code)]; if (x && p.status !== 'paid') { p.status = 'paid'; p.t = x.t; ch = 1; const i = s.invites.find(i => i.id === p.invite_id); if (i && i.status === 'pending') i.status = 'active'; } else if (!x && p.status === 'paid' && A.grants) { p.status = 'revoked'; ch = 1; } }
+    if (ch) save(s); return s;
+  }
+  const until = s => s.payments.filter(p => p.status === 'paid' && p.product !== 'single').sort((a, b) => a.t - b.t).reduce((u, p) => Math.max(u, p.t) + (p.product === 'week' ? 7 : 30) * DAY, 0);
+  const order = (s, product, invite_id) => { const id = Math.max(0, ...s.payments.map(p => p.id)) + 1; s.payments.unshift({ id, invite_id, product, amount: +conf()['price_' + product], status: 'waiting', created: Date.now(), payer: '', code: PRE[product] + '-' + rnd(8, AB) }); return id; };
+  const link = async (i, g) => SITE.url + '#/g/' + await pack({ i: i.id, g: g.id, n: g.name, l: g.letter, f: i.kind === 'single' ? 0 : 1, d: Object.fromEntries(Object.entries(i.data).filter(([, v]) => v && v.length)) });
+
+  async function call(method, url, b = {}) {
+    let m;
+    if (url === '/api/me') {
+      if (!/^#\/[gr]\//.test(location.hash)) await pull(/^#\/pay\//.test(location.hash) && st().payments.some(p => p.status === 'claimed')); else pull();
+      const s = await settle(), u = until(s);
+      return { user: s.invites.length || s.payments.length || s.free ? { code: '', freeUsed: !!s.free, planUntil: u > Date.now() ? u : 0 } : null, invites: s.invites, payments: s.payments, unread: s.invites.reduce((n, i) => n + i.guests.filter(g => g.seen === 0).length, 0), canLook: false, config: { types: C.TYPES, themes: C.THEMES, max: C.MAX, pay: { card: !!conf().card_number }, ...conf() } };
+    }
+    if (url === '/api/text') return Local(method, url, b);
+    if (url === '/api/invites') {
+      need(b.accept === true, 'Спершу прийми правила сервісу.'); const s = await settle(), plan = until(s) > Date.now(), kind = !s.free ? 'free' : plan ? 'plan' : b.product === 'single' ? 'single' : 'plan-wait', wait = kind === 'single' || kind === 'plan-wait';
+      if (wait) need(conf().card_number, 'Не вдалося отримати дані для оплати. Перевір інтернет і спробуй ще раз.');
+      const data = clean(b.data, kind !== 'single'), T = C.TYPES[data.type], id = rnd(10), guests = b.data.guests.slice(0, T.multi ? C.MAX.guests : 1).map(g => ({ id: rnd(6), name: str(g.name, C.MAX.name), letter: T.multi ? str(g.letter, C.MAX.letter) : '', seen: 1 }));
+      const i = { id, type: data.type, kind: wait && kind !== 'single' ? 'plan' : kind, status: wait ? 'pending' : 'active', created: Date.now(), data, guests }; for (const g of guests) g.url = await link(i, g);
+      s.invites.unshift(i); if (kind === 'free') s.free = 1; const payment = wait ? order(s, b.product, id) : null; save(s); return { id, payment };
+    }
+    if (method === 'DELETE') { const s = st(), id = url.split('/').pop(); s.invites = s.invites.filter(i => i.id !== id); s.payments = s.payments.filter(p => p.invite_id !== id || p.status !== 'waiting'); save(s); return { ok: true }; }
+    if (url === '/api/seen') { const s = st(); s.invites.forEach(i => i.guests.forEach(g => g.seen = 1)); save(s); return { ok: true }; }
+    if (url === '/api/payments') { const s = st(), old = s.payments.find(p => p.product === b.product && !p.invite_id && p.status === 'waiting' && p.amount === +conf()['price_' + b.product]), id = old ? old.id : order(s, b.product, null); save(s); return { id }; }
+    if ((m = /^\/api\/payments\/(\d+)\/claim$/.exec(url))) { const s = st(), p = s.payments.find(p => p.id === +m[1]); if (p && p.status !== 'paid') p.status = 'claimed'; save(s); return { ok: true }; }
+    if ((m = /^\/api\/i\/([\w-]+)$/.exec(url))) {
+      const o = await unpack(m[1]); need(o.d && typeof o.d === 'object', 'Посилання пошкоджено.'); const d = clean(o.d, !!o.f), s = st(), k = str(o.i, 20) + '.' + str(o.g, 20), owner = s.invites.some(i => i.id === o.i), a = !owner && s.answers[k] || {};
+      return { ...d, owner, guest: { name: str(o.n, C.MAX.name), letter: str(o.l, C.MAX.letter) }, hasSecret: !!d.secret, answer: a.a || null, pickedWhen: a.w, pickedPlace: a.p, pickedOption: a.o, reply: a.r, back: a.a ? await back(o, a) : null };
+    }
+    if ((m = /^\/api\/i\/([\w-]+)\/answer$/.exec(url))) {
+      const o = await unpack(m[1]), d = clean(o.d, !!o.f), s = st(), y = b.answer === 'yes'; need(!s.invites.some(i => i.id === o.i), 'Це твоє запрошення. Відповісти на нього може лише гість.');
+      const a = { a: b.answer, w: y ? b.when : '', p: y ? b.place : '', o: y ? b.option : '', r: y ? str(b.reply, C.MAX.reply) : '', t: Date.now() }; s.answers[str(o.i, 20) + '.' + str(o.g, 20)] = a; save(s); return { ok: true, secret: y ? d.secret : '', back: await back(o, a) };
+    }
+    no('Ця дія тут недоступна.');
+  }
+  const back = async (o, a) => SITE.url + '#/r/' + await pack({ i: o.i, g: o.g, n: o.n, y: o.d.type, q: o.d.question, ...a });
+  /* автор відкрив відповідь гостя */
+  async function reply(t) {
+    const o = await unpack(t); need(['yes', 'no', 'maybe'].includes(o.a), 'Посилання пошкоджено.');
+    const r = { answer: o.a, name: str(o.n, C.MAX.name), type: has(C.TYPES, o.y) ? o.y : 'date', question: str(o.q, C.MAX.question), picked_when: isWhen(o.w) ? o.w : '', picked_place: str(o.p, C.MAX.place), picked_option: str(o.o, C.MAX.option), reply: str(o.r, C.MAX.reply), answered: +o.t || 1 };
+    const s = st(), i = s.invites.find(i => i.id === o.i), g = i?.guests.find(g => g.id === o.g); r.mine = !!g;
+    if (g && (g.answered || 0) <= r.answered) { for (const k of ['answer', 'picked_when', 'picked_place', 'picked_option', 'reply', 'answered']) g[k] = r[k]; save(s); }
+    return r;
+  }
+  /* код тарифу з іншого пристрою */
+  async function useCode(v) {
+    const c = need(parse(v), 'Такого коду немає. Перевір, чи введено його повністю.'); need(c.product !== 'single', 'Це код разового запрошення. Він діє лише в браузері, де його створено.');
+    await pull(true); need((A.grants || {})[await sha(c.code)], 'Оплату за цим кодом ще не підтверджено.'); const s = st(); if (!s.payments.some(p => p.code === c.code)) { const id = order(s, c.product, null), p = s.payments.find(p => p.id === id); p.code = c.code; p.status = 'claimed'; } save(s);
+  }
+
+  /* адмінка: ключ GitHub живе лише до закриття вкладки */
+  const tok = v => { try { return v === undefined ? sessionStorage.getItem('gh') : v ? sessionStorage.setItem('gh', v) : sessionStorage.removeItem('gh'); } catch { return null; } };
+  const auth = async (method, body, t = tok()) => {
+    const r = await fetch(gh() + (method === 'GET' ? `?ref=${BR}&t=${Date.now()}` : ''), { method, headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body && JSON.stringify(body), cache: 'no-store' }).catch(() => no('Немає зв\'язку з GitHub. Перевір інтернет.'));
+    if (r.status === 401) { tok(''); throw Object.assign(new Error('GitHub не прийняв ключ. Він неправильний або його термін минув.'), { status: 401 }); }
+    if (r.status === 409 || r.status === 422) throw Object.assign(new Error('Список щойно змінився. Спробуй ще раз.'), { status: 409 });
+    if (r.status === 403 || r.status === 404) no('Ключ не має права змінювати цей репозиторій. Потрібен дозвіл Contents: Read and write.');
+    if (!r.ok) no('GitHub відповів помилкою ' + r.status + '.'); return r.json();
+  };
+  const read = async t => { const j = await auth('GET', null, t); return { sha: j.sha, d: JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g, '')), c => c.charCodeAt(0)))) }; };
+  async function edit(fn, message) {
+    for (let k = 0; ; k++) { const { sha, d } = await read(); d.settings ||= {}; d.grants ||= {}; await fn(d); d.v = Math.max(Date.now(), (d.v || 0) + 1); let s = ''; for (const c of new TextEncoder().encode(JSON.stringify(d, null, 1))) s += String.fromCharCode(c); try { await auth('PUT', { message, branch: BR, sha, content: btoa(s) }); keepA(d); return d; } catch (e) { if (e.status !== 409 || k) throw e; } }
+  }
+  const admin = {
+    on: () => !!tok(), login: async t => { t = t.trim(); need(/^[\w-]{20,}$/.test(t), 'Встав ключ повністю.'); keepA((await read(t)).d); tok(t); }, logout: () => tok(''),
+    data: async () => { const { d } = await read(); keepA(d); return { settings: { ...DEF, ...d.settings }, grants: d.grants || {} }; }, parse,
+    grant: async code => { const c = need(parse(code), 'Код має вигляд 7-ABCD2345. Перевір його.'), h = await sha(c.code); return edit(d => { need(!d.grants[h], 'За цим кодом доступ уже видано.'); d.grants[h] = { p: c.product, a: +({ ...DEF, ...d.settings })['price_' + c.product], t: Date.now(), n: c.code.slice(0, -5) + '…' }; }, 'Видано доступ'); },
+    revoke: h => edit(d => { delete d.grants[h]; }, 'Скасовано доступ'),
+    settings: v => { const o = {}; for (const k in DEF) if (k in v) o[k] = str(v[k], 100); for (const k of ['price_single', 'price_week', 'price_month']) need(/^[1-9]\d{0,5}$/.test(o[k]), 'Ціна має бути цілим числом від 1.'); o.card_number = o.card_number.replace(/\s/g, ''); need(!o.card_number || /^\d{16}$/.test(o.card_number), 'Номер картки має 16 цифр.'); return edit(d => { d.settings = { ...d.settings, ...o }; }, 'Оновлено налаштування'); },
+  };
+  return { call, reply, useCode, admin, fresh: () => pull(true) };
+})();
+/* ───────── типи й теми ───────── */
+const TYPE = { // th: тема картки й типова тема на повному доступі, base: типова для разового
+  date: { name: 'Побачення', ask: 'Підеш зі мною на побачення?', yes: 'Це побачення!', th: 'gold', base: 'sunset' },
+  propose: { name: 'Освідчення', ask: 'Будеш зі мною?', yes: 'Тепер ми разом!', th: 'sakura', base: 'sunset' },
+  coffee: { name: 'Кава', ask: 'Підемо на каву?', yes: 'Кава чекає на нас!', th: 'morning', base: 'morning' },
+  walk: { name: 'Прогулянка', ask: 'Підемо гуляти?', yes: 'Гуляємо!', th: 'sunset', base: 'sunset' },
+  movie: { name: 'Кіно', ask: 'Підемо в кіно?', yes: 'Попкорн уже готовий!', th: 'night', base: 'lavender' },
+  birthday: { name: 'День народження', ask: 'Прийдеш на моє свято?', yes: 'Свято буде з тобою!', th: 'hearts3d', base: 'morning' },
+};
+const THEME = { // a, b: світло кімнати; panel: папір; btn: кнопка у світлих темах
+  morning: { name: 'Ранок', a: '#ffe4c4', b: '#ff9f78', panel: '#fffaf4', ink: '#3b1810', soft: '#7d4e3d', accent: '#c92f33', btn: ['#db4540', '#bd2430'] },
+  sunset: { name: 'Захід', dark: 1, a: '#e67445', b: '#7e112e', panel: '#560f27', soft: '#f5c4b4', accent: '#ffb98a' },
+  lavender: { name: 'Лаванда', a: '#efe6ff', b: '#ab90f1', panel: '#fcfaff', ink: '#2b1551', soft: '#65508c', accent: '#7030cc', btn: ['#874ddd', '#6527bd'] },
+  night: { name: 'Ніч', dark: 1, a: '#2f3a8c', b: '#080b2a', panel: '#141b50', soft: '#bcc3f0', accent: '#ffcb6e' },
+  sakura: { name: 'Сакура', a: '#ffecf1', b: '#ff9dba', panel: '#fffbfc', ink: '#431026', soft: '#80495d', accent: '#c5265b', btn: ['#d43b6e', '#b62252'] },
+  gold: { name: 'Золото', dark: 1, a: '#8a1a3e', b: '#1d0410', panel: '#34091d', soft: '#e6bfb8', accent: '#ff9aac' },
+  hearts3d: { name: 'Серця', a: '#ffcddb', b: '#ff6d95', panel: '#fff8fa', ink: '#480a20', soft: '#853f56', accent: '#cf1248', btn: ['#df1f5a', '#bb0e40'] },
+  space3d: { name: 'Космос', dark: 1, a: '#5a30b0', b: '#0a0524', panel: '#25115a', soft: '#cdbaf5', accent: '#ff9be6' },
+};
+for (const k in PAL) { delete THEME[k].btn; delete THEME[k].dark; delete THEME[k].ink; Object.assign(THEME[k], PAL[k]); }
+const TIER = { base: '', pro: 'PRO', vip: 'VIP' };
+const ab = id => { const t = THEME[id] || THEME.gold; return `--a:${t.a};--b:${t.b}`; };
+const vars = id => { const t = THEME[id] || THEME.gold, k = t.ink || '#fff3e8'; return `${ab(id)};--panel:${t.panel};--ink:${k};--soft:${t.soft};--accent:${t.accent};--line:${t.dark ? '#ffe0bb2b' : k + '26'};--field:${t.dark ? '#ffffff12' : k + '0a'};--b1:${t.btn?.[0] || '#ffe9c0'};--b2:${t.btn?.[1] || '#f0b55f'};--bink:${t.btn ? '#fff' : '#43140a'};--ring:${t.dark ? '#ffd592' : t.accent};--err:${t.dark ? '#ffb0a6' : '#b3141f'}`; };
+const HEART = 'M0 32C-46 2-38-34-16-34-6-34 0-26 0-19 0-26 6-34 16-34 38-34 46 2 0 32Z';
+
+/* ───────── кімната: одна сцена на весь сайт ───────── */
+const room = $('#room'), wide = matchMedia('(min-width:900px),(min-width:640px) and (max-height:520px)'), sleep = ms => new Promise(r => setTimeout(r, ms));
+let stage3d = null, stageLoad = null, noGL = false, scene = null, painted = '';
+function paint(id) { if (painted === id) return; painted = id; const t = THEME[id]; document.documentElement.style.cssText = vars(id) + ';color-scheme:' + (t.dark ? 'dark' : 'light'); $('meta[name=theme-color]').content = t.b; }
+const poster = o => im(o.wrap ? 'wrap-' + o.theme : o.mood === 'yes' || o.mood === 'sad' ? 'mood-' + o.mood : o.type === 'home' ? 'home' : 'type-' + o.type);
+const label = o => o.wrap ? WD.closed : o.mood === 'sad' ? 'Зайчик плаче під дощем' : o.mood === 'yes' ? 'Зайчики стрибають від радості' : o.type === 'home' ? 'Сором\'язливий зайчик ' + (LK === 'door' ? 'визирає з-за дверей' : 'обіймає серце') : 'Двоє зайчиків. ' + TYPE[o.type].name;
+/* картинка на час завантаження: лише коли вона збігається зі сценою, інакше чекаємо 3D */
+const exact = o => o.wrap || o.type === 'home' || (o.mood === 'ask' && TYPE[o.type].th === o.theme);
+const loadStage = () => window.Scene3D ? Promise.resolve() : new Promise((ok, bad) => { const c = document.createElement('script'); c.src = 'scene.js'; c.onload = ok; c.onerror = () => bad(new Error('scene.js')); document.head.append(c); });
+function show(o) {
+  scene = { mood: 'ask', view: 'full', ...o }; room.setAttribute('aria-label', label(scene)); const [t, b] = gap(); room.style.setProperty('--gt', t + 'px'); room.style.setProperty('--gb', b + 'px');
+  if (!stage3d) {
+    const i = $('img', room), src = poster(scene); if (i.getAttribute('src') !== src) i.src = src; i.hidden = !noGL && !exact(scene);
+    if (!noGL) stageLoad ||= loadStage().then(() => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); room.append(c); return Scene3D.createStage(c, { look: LK, brand: BRAND, lite, calm, onPoke: w => { if (w === 'wrap') ACT.env(); } }); })
+      .then(s => { stage3d = s; s.music(music.on); if (scene) show(scene); return s.warm(); }).then(() => room.classList.add('on')).catch(e => { console.warn('3D недоступне', e); noGL = true; $('canvas', room)?.remove(); if (scene) show(scene); });
+    return;
+  }
+  place();
+}
+/* скільки місця згори й знизу закрито написами або панеллю: сцена стає між ними */
+function gap() {
+  if (wide.matches || !scene) return [0, 0]; const H = room.clientHeight || innerHeight, g = $('.gift'), h = $('.say'), p = $('.panel');
+  if (g && scene.wrap) { const [x, y] = g.children; return [x.offsetTop + x.offsetHeight, g.clientHeight - y.offsetTop + 4]; }
+  if (h) return [$('.mark').offsetTop + $('.mark').offsetHeight, H - h.offsetTop + (LK === 'door' ? -10 : 40)];
+  return p && document.body.classList.contains('L-side') ? [0, Math.max(0, H - parseFloat(getComputedStyle(p).marginTop))] : [0, 0];
+}
+function place() {
+  const L = document.body.classList, w = wide.matches, h = w && L.contains('L-home'), s = w && (L.contains('L-side') || (L.contains('L-gift') && !L.contains('L-open')));
+  const [t, b] = gap(), H = stage3d.canvas.clientHeight || innerHeight; stage3d.hide(false); stage3d.set({ ...scene, tall: Math.max(.2, (H - t - b) / H), drop: (t - b) / 2 / H, shift: h ? .24 : s ? -.22 : 0, fit: h ? .52 : s ? .56 : 1 });
+}
+addEventListener('resize', () => scene && show(scene));
+addEventListener('scroll', () => { if (stage3d && scene && !wide.matches && document.body.classList.contains('L-side')) stage3d.hide(scrollY > parseFloat(getComputedStyle($('.panel')).marginTop)); }, { passive: true });
+/* ───────── частинки поверх сторінки ───────── */
+const fx = $('#fx'), fc = fx.getContext('2d'); let parts = [], fxOn = false;
+function heartPath(c) { c.beginPath(); c.moveTo(0, 32); c.bezierCurveTo(-46, 2, -38, -34, -16, -34); c.bezierCurveTo(-6, -34, 0, -26, 0, -19); c.bezierCurveTo(0, -26, 6, -34, 16, -34); c.bezierCurveTo(38, -34, 46, 2, 0, 32); c.closePath(); }
+function burst(x, y, n = 90, colors = ['#d81b5b', '#ff7fa8', '#ffd84f', '#fff'], pow = 11) {
+  if (calm) return;
+  for (let i = 0; i < (lite ? n / 3 : n); i++) { const a = Math.random() * 6.283, v = pow * (.25 + Math.random()); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, s: .12 + Math.random() * .34, r: Math.random() * 6, vr: Math.random() * .3 - .15, c: colors[i % colors.length], l: 1 }); }
+  if (!fxOn) { fxOn = true; requestAnimationFrame(fxTick); }
+}
+function fxTick() {
+  const w = innerWidth, h = innerHeight; if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; }
+  fc.clearRect(0, 0, w, h);
+  parts = parts.filter(p => p.l > 0 && p.y < h + 40);
+  for (const p of parts) { p.vy += .27; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.l -= .009; fc.save(); fc.globalAlpha = Math.min(1, p.l * 2.5); fc.translate(p.x, p.y); fc.rotate(p.r); fc.scale(p.s, p.s); fc.fillStyle = p.c; heartPath(fc); fc.fill(); fc.restore(); }
+  if (parts.length) requestAnimationFrame(fxTick); else fxOn = false;
+}
+/* ───────── музична скринька ───────── */
+const music = {
+  ctx: null, timer: 0, on: false,
+  start(type) {
+    if (this.on) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    this.ctx ||= new AC(); this.ctx.resume(); this.on = true;
+    const slow = type === 'date' || type === 'propose', step = slow ? .42 : .27, chords = slow ? [[0, 4, 7, 11], [-3, 0, 4, 7], [-7, -3, 0, 4], [-5, -1, 2, 7]] : [[0, 4, 7, 12], [-5, -1, 2, 7], [-3, 0, 4, 9], [-7, -3, 0, 5]];
+    let i = 0, next = this.ctx.currentTime + .1; const ord = [0, 2, 1, 3, 2, 3, 1, 2];
+    const tick = () => { while (next < this.ctx.currentTime + .5) { const ch = chords[(i >> 3) % 4]; this.note(ch[ord[i % 8]] + 12, next, .05); if (i % 8 === 0) this.note(ch[0], next, .06); if (i % 16 === 11) this.note(ch[2] + 24, next, .03); next += step; i++; } };
+    tick(); this.timer = setInterval(tick, 150); stage3d?.music(true);
+  },
+  note(n, t, v) { const f = 261.63 * 2 ** (n / 12); for (const [m, g] of [[1, 1], [3, .22]]) { const o = this.ctx.createOscillator(), a = this.ctx.createGain(); o.frequency.value = f * m; a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(v * g, t + .008); a.gain.exponentialRampToValueAtTime(.0001, t + 1.5); o.connect(a).connect(this.ctx.destination); o.start(t); o.stop(t + 1.6); } },
+  hit(kind, n = 1) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; this.ctx ||= new AC(); this.ctx.resume(); const c = this.ctx, t = c.currentTime + .01, o = c.createOscillator(), a = c.createGain(), knock = kind === 'door', d = knock ? .13 : .22; o.type = knock ? 'triangle' : 'sine'; o.frequency.setValueAtTime(knock ? 190 : 240 + n * 90, t); o.frequency.exponentialRampToValueAtTime(knock ? 70 : 420 + n * 150, t + d); a.gain.setValueAtTime(knock ? .5 : .16, t); a.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(a).connect(c.destination); o.start(t); o.stop(t + d + .02); },
+  stop() { clearInterval(this.timer); this.on = false; this.ctx?.suspend(); stage3d?.music(false); },
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden) music.ctx?.suspend(); else if (music.on) music.ctx?.resume(); });
+
+/* ───────── QR-код (байтовий режим, корекція M, версії 1–10) ───────── */
+function qr(text) {
+  const bytes = [...new TextEncoder().encode(text)], EC = [10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BL = [1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const raw = v => { let r = (16 * v + 128) * v + 64; if (v > 1) { const n = (v / 7 | 0) + 2; r -= (25 * n - 10) * n - 55; if (v > 6) r -= 36; } return r >> 3; };
+  let v = 1; for (; v <= 10; v++) if (raw(v) - EC[v - 1] * BL[v - 1] >= bytes.length + (v > 9 ? 3 : 2)) break;
+  if (v > 10) throw new Error('Посилання задовге для QR');
+  const cap = raw(v) - EC[v - 1] * BL[v - 1], bits = [], put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(x >> i & 1); };
+  put(4, 4); put(bytes.length, v > 9 ? 16 : 8); bytes.forEach(b => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0xec; data.length < cap; p ^= 0xfd) data.push(p);
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a >> 7) * 0x11d; } return r; };
+  const n = EC[v - 1], gen = Array(n).fill(0); gen[n - 1] = 1; for (let i = 0, r = 1; i < n; i++, r = mul(r, 2)) for (let j = 0; j < n; j++) { gen[j] = mul(gen[j], r); if (j + 1 < n) gen[j] ^= gen[j + 1]; }
+  const nb = BL[v - 1], tot = raw(v), short = nb - tot % nb, len = tot / nb | 0, blocks = [];
+  for (let i = 0, k = 0; i < nb; i++) { const d = data.slice(k, k += len - n + (i < short ? 0 : 1)), e = Array(n).fill(0); for (const b of d) { const f = b ^ e.shift(); e.push(0); gen.forEach((g, j) => e[j] ^= mul(g, f)); } blocks.push([d, e]); }
+  const out = []; for (let i = 0; i <= len - n; i++) for (const [d] of blocks) if (i < d.length) out.push(d[i]); for (let i = 0; i < n; i++) for (const [, e] of blocks) out.push(e[i]);
+  const N = v * 4 + 17, M = Array.from({ length: N }, () => Array(N).fill(0)), F = Array.from({ length: N }, () => Array(N).fill(false)), set = (x, y, d) => { if (x >= 0 && y >= 0 && x < N && y < N) { M[y][x] = d ? 1 : 0; F[y][x] = true; } };
+  for (let i = 0; i < N; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  for (const [x, y] of [[3, 3], [N - 4, 3], [3, N - 4]]) for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const d = Math.max(Math.abs(a), Math.abs(b)); set(x + a, y + b, d !== 2 && d !== 4); }
+  if (v > 1) { const na = (v / 7 | 0) + 2, st = Math.floor((v * 8 + na * 3 + 5) / (na * 4 - 4)) * 2, ps = [6]; for (let p = N - 7; ps.length < na; p -= st) ps.splice(1, 0, p); ps.forEach((x, i) => ps.forEach((y, j) => { if ((!i && !j) || (!i && j === na - 1) || (i === na - 1 && !j)) return; for (let a = -2; a < 3; a++) for (let b = -2; b < 3; b++) set(x + a, y + b, Math.max(Math.abs(a), Math.abs(b)) !== 1); })); }
+  if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 0x1f25; const b = v << 12 | r; for (let i = 0; i < 18; i++) { const a = N - 11 + i % 3, c = i / 3 | 0; set(a, c, b >> i & 1); set(c, a, b >> i & 1); } }
+  const fmt = m => { let r = m; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 0x537; const b = (m << 10 | r) ^ 0x5412, g = i => b >> i & 1; for (let i = 0; i < 6; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i)); for (let i = 0; i < 8; i++) set(N - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, N - 15 + i, g(i)); set(8, N - 8, 1); };
+  fmt(0); let i = 0; for (let r = N - 1; r > 0; r -= 2) { if (r === 6) r = 5; for (let k = 0; k < N; k++) for (let j = 0; j < 2; j++) { const x = r - j, y = (r + 1 & 2) === 0 ? N - 1 - k : k; if (!F[y][x] && i < out.length * 8) { M[y][x] = out[i >> 3] >> 7 - (i & 7) & 1; i++; } } }
+  const MK = [(x, y) => (x + y) % 2, (x, y) => y % 2, x => x % 3, (x, y) => (x + y) % 3, (x, y) => ((x / 3 | 0) + (y / 2 | 0)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+  const flip = m => { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!F[y][x] && !MK[m](x, y)) M[y][x] ^= 1; };
+  const score = () => { let s = 0, dark = 0; for (let a = 0; a < N; a++) for (const L of [M[a], M.map(r => r[a])]) { let run = 1; for (let b = 1; b <= N; b++) { if (b < N && L[b] === L[b - 1]) run++; else { if (run > 4) s += run - 2; run = 1; } } s += (L.join('').match(/(?=00001011101|10111010000)/g) || []).length * 40; } for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { dark += M[y][x]; if (x && y && M[y][x] === M[y][x - 1] && M[y][x] === M[y - 1][x] && M[y][x] === M[y - 1][x - 1]) s += 3; } return s + Math.floor(Math.abs(dark / N / N - .5) * 20) * 10; };
+  let best = 0, bs = 1e9; for (let m = 0; m < 8; m++) { fmt(m); flip(m); const s = score(); if (s < bs) { bs = s; best = m; } flip(m); } fmt(best); flip(best); return M;
+}
+/* Серце: квадрат QR, повернутий на 45°, і два півкола з декоративних модулів */
+function drawQrHeart(cv, text) {
+  const M = qr(text), n = M.length, q = 3, T = n + q * 2, sz = 1000, c = cv.getContext('2d'); cv.width = cv.height = sz;
+  const u = sz * .94 / (T * 1.7072); c.fillStyle = '#ffe1ea'; c.fillRect(0, 0, sz, sz); c.save(); c.translate(sz / 2, sz / 2 + T * u * .148); c.rotate(Math.PI / 4); c.scale(u, u); c.translate(-T / 2, -T / 2);
+  const shape = p => { c.beginPath(); c.moveTo(0, T); c.lineTo(T, T); c.lineTo(T, 0); c.arc(T / 2, 0, T / 2, 0, Math.PI, true); c.lineTo(0, 0); c.arc(0, T / 2, T / 2, -Math.PI / 2, Math.PI / 2, true); c.closePath(); };
+  shape(); c.lineWidth = 2.4; c.strokeStyle = '#d81b5b'; c.lineJoin = 'round'; c.stroke(); c.fillStyle = '#fff'; c.fill();
+  let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, dot = (x, y) => c.fillRect(x, y, 1.02, 1.02);
+  c.fillStyle = '#ff9dba'; const r2 = (T / 2 - 1.2) ** 2; for (let a = 0; a < T; a++) for (let b = 1; b <= T / 2; b++) if ((a + .5 - T / 2) ** 2 + (b + .2) ** 2 < r2 && rnd() < .5) { dot(a, -b - .5); dot(-b - .5, a); }
+  c.fillStyle = '#8f0d3c'; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (M[y][x]) dot(x + q, y + q);
+  c.restore();
+}
+
+/* ───────── стан ───────── */
+let ME = { user: null, config: null, invites: [], payments: [], unread: 0 };
+const blank = () => ({ type: '', from: '', guests: [{ name: '', letter: '' }], whenBy: 'me', when: '', placeBy: 'me', place: '', text: '', ask: '', options: [], question: '', theme: '', noMode: 'plain', secret: '' });
+let D = blank(), PH = [], VO = '', rec = null, tone = 'tender', product = 'single', method = '', accept = false, errs = {}, back = 0, at = '';
+try { D = { ...D, ...JSON.parse(sessionStorage.getItem('draft') || '{}') }; } catch {}
+const keep = () => { try { sessionStorage.setItem('draft', JSON.stringify(D)); } catch {} };
+const cfg = () => ME.config, T = () => cfg().types[D.type];
+const freeNow = () => !ME.user?.freeUsed, planNow = () => !!ME.user?.planUntil, fullNow = () => freeNow() || planNow();
+async function load() { ME = await api('GET', '/api/me'); }
+const ROOT = LOCAL ? '' : '/'; // запрошення на сервері має адресу /i/…, тож шлях до головної повний
+const go = h => { if (location.hash === h) render(); else location.hash = h; };
+const top_ = () => scrollTo(0, 0);
+const plate = (i = 0) => [D.from, D.guests[i]?.name || ''];
+const pickTheme = () => { if (!D.themed || !D.theme) D.theme = TYPE[D.type]?.[fullNow() ? 'th' : 'base'] || (fullNow() ? 'gold' : 'sunset'); };
+/* Показати сторінку: розмітка, розташування, тема й сцена */
+const set = (html, { layout = 'page', theme = 'gold', stage } = {}) => {
+  document.body.className = layout.split(' ').map(x => 'L-' + x).join(' '); paint(theme); app.innerHTML = html;
+  if (stage) show(stage); else { scene = null; stage3d?.hide(true); }
+};
+const head = () => `<header class="top"><a class="brand" href="#/">${esc(BRAND)}</a><nav><a href="#/prices">Ціни</a><a href="#/my">Мої${ME.unread ? `<span class="badge" aria-label="нових відповідей: ${ME.unread}">${ME.unread}</span>` : ''}</a></nav></header>`;
+const legal = () => `<footer class="legal"><a class="link" href="#/doc/privacy">Приватність</a><a class="link" href="#/doc/terms">Умови</a><a class="link" href="#/doc/offer">Оферта</a><a class="link" href="#/help">Підтримка</a></footer>`;
+const page = (title, body, w = '') => `${head()}<div class="page stack ${w}"><h1>${title}</h1>${body}${legal()}</div>`;
+const side = (title, body, stage) => { const k = title + stage.type, f = at !== k; at = k; set(`${head()}<section class="panel ${f ? 'in' : ''}"><h1>${title}</h1>${body}${legal()}</section>`, { layout: 'side', theme: stage.theme, stage }); };
+const img = t => im('type-' + t);
+
+/* ───────── приводи, плани й запитання, які легко взяти готовими ───────── */
+const QUICK = [
+  { type: 'coffee', ask: 'Смаколик? Відмова не приймається', text: 'Терміново потрібне щось солодке й ти. Саме в такому порядку. Або навпаки.', options: ['Круасан', 'Морозиво', 'Щось із матчею'] },
+  { type: 'movie', ask: 'Серіал, плед і ти?', text: 'Обіцяю не дивитися наступну серію без тебе. З тебе лише гарний настрій.', options: ['Комедія', 'Щось страшне', 'Аніме'] },
+  { type: 'walk', ask: 'Дали зарплату. Гуляємо?', text: 'Маю гроші й нуль планів. Рятуй, поки я не витрачаю все на дурниці.', options: ['Торговий центр', 'Щось смачне', 'Куди очі дивляться'] },
+  { type: 'date', ask: 'Без приводу. Просто хочу тебе бачити', text: 'Свята немає. Просто з тобою будь-який вечір стає кращим.', options: [] },
+  { type: 'walk', ask: 'Побачення за нуль гривень?', text: 'Захід сонця безкоштовний, розмови теж. Лишилося знайти компанію, і я вже знаю яку.', options: ['Захід сонця', 'Прогулянка з музикою', 'Лавка й довгі розмови'] },
+  { type: 'walk', ask: 'Вийдеш подихати на пів години?', text: 'Без макіяжу, планів і серйозних розмов. Просто пройдемося.', options: [] },
+];
+const IDEAS = { date: ['Захід сонця', 'Готуємо разом', 'Настільні ігри', 'Кіно просто неба'], coffee: ['Кава з собою', 'Круасан', 'Матча', 'Морозиво'], walk: ['Парк', 'Набережна', 'Невідома вулиця', 'Прогулянка з музикою'], movie: ['Кінотеатр', 'Вдома з пледом', 'Комедія', 'Щось страшне'] };
+const ASKS = ['Яка пісня зараз про тебе?', 'Який вечір був би для тебе ідеальним?', 'Про що можеш говорити годинами?', 'Що тебе востаннє дуже насмішило?'];
+const canOpt = t => IDEAS[t] !== undefined;
+/* голосове: до 30 секунд, запис лишається в браузері до надсилання */
+const micOk = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+const voiceBox = src => `<div class="voice"><button class="play" data-a="vplay" aria-label="Слухати голосове">${PLAY}</button><i class="wave" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<b style="height:${28 + Math.abs(Math.sin(i * 1.7) * 48 + Math.sin(i * .6) * 24)}%"></b>`).join('')}</i><audio preload="metadata" src="${esc(src)}"></audio></div>`;
+const PLAY = '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2.500v15l12.500-7.500z"/></svg>', STOP = '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>';
+const b64 = blob => new Promise((ok, bad) => { const f = new FileReader(); f.onload = () => ok(String(f.result).replace(/;codecs=[^;,]+/, '')); f.onerror = bad; f.readAsDataURL(blob); });
+async function record() {
+  if (rec) return rec.stop(); let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { throw new Error('Немає доступу до мікрофона. Дозволь його в налаштуваннях браузера.'); }
+  const ch = [], m = new MediaRecorder(st, { audioBitsPerSecond: 32000 }), t0 = Date.now(); rec = m; m.ondataavailable = e => e.data.size && ch.push(e.data);
+  const tick = setInterval(() => { const q = Math.floor((Date.now() - t0) / 1000), b = $('[data-a=vrec]'); if (b) b.textContent = `Зупинити, 0:${pad(q)}`; if (q >= 30 || !b) m.state === 'recording' && m.stop(); }, 200);
+  m.onstop = async () => { clearInterval(tick); st.getTracks().forEach(t => t.stop()); rec = null; if (Date.now() - t0 > 700 && ch.length) VO = await b64(new Blob(ch, { type: m.mimeType })); if (/^#\/new\/3/.test(location.hash)) redraw(); }; m.start(); $('[data-a=vrec]').textContent = 'Зупинити, 0:00';
+}
+/* картинка 9:16 для сторіс */
+async function story(type, theme, title, names, name, sad) {
+  const t = THEME[theme] || THEME.gold, W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, t.a); g.addColorStop(1, t.b); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#ffffff1c'; if (LK === 'kiss') for (let i = 0; i < 24; i++) for (let j = 0; j < 42; j++) { x.beginPath(); x.arc(i * 48 + (j % 2) * 24, j * 48, 9, 0, 7); x.fill(); } else if (LK === 'door') { x.fillStyle = '#00000014'; for (let j = 0; j < H; j += 96) x.fillRect(0, j, W, 6); }
+  const p = new Image(); p.src = im(name); await p.decode(); const k = 1000 / p.width; x.drawImage(p, 40, 500, 1000, p.height * k); await document.fonts.load(`800 90px "${WD.head}"`, title);
+  x.fillStyle = t.dark ? '#fff' : t.ink; x.textAlign = 'center'; let fs = LK === 'door' ? 150 : 92, L; const wrap = () => { x.font = `${LK === 'kiss' ? 400 : 800} ${fs}px "${WD.head}",sans-serif`; L = ['']; for (const w of title.split(' ')) { const q = (L.at(-1) + ' ' + w).trim(); if (x.measureText(q).width > 920 && L.at(-1)) L.push(w); else L[L.length - 1] = q; } }; wrap(); while ((L.length > 3 || L.some(l => x.measureText(l).width > 940)) && fs > 40) { fs -= 6; wrap(); }
+  L.forEach((l, i) => x.fillText(l, W / 2, 330 + (i - (L.length - 1) / 2) * fs * 1.12 + fs * .35)); x.font = '600 76px Caveat'; x.fillStyle = t.dark ? '#fff' : t.ink; x.fillText(names, W / 2, 1700); x.font = `700 44px "${WD.head}",sans-serif`; x.globalAlpha = .8; x.fillText(BRAND, W / 2, 1810);
+  const a = document.createElement('a'); a.download = (name === 'mood-yes' ? 'story-tak' : 'story-zaproshennya') + '.png'; a.href = c.toDataURL('image/png'); document.body.append(a); a.click(); a.remove(); toast('Картинку для сторіс збережено');
+}
+
+/* ───────── головна ───────── */
+const FEATS = WEB ? ['Усі вісім тем, разом із PRO та VIP', 'Кнопка «Ні», що росте або тікає', 'Секретне повідомлення', 'Кілька гостей з особистими листами'] : ['Усі вісім тем, разом із PRO та VIP', 'До 5 фото', 'QR-серце та SMS', 'Кнопка «Ні», що росте або тікає', 'Секретне повідомлення', 'Голосове до 30 секунд'];
+const PLAN_LIST = `<ul>${FEATS.map(f => `<li>${f}</li>`).join('')}</ul>`;
+function plans() {
+  const c = cfg(), card = (cls, t, p, sub, body) => `<div class="price ${cls}"><h3>${t}</h3><strong>${p}</strong><p class="small soft">${sub}</p>${body}</div>`;
+  return `<div class="cols">${freeNow() ? card('', 'Перше запрошення', '0 <small>грн</small>', 'Один раз, з усіма функціями', `${PLAN_LIST}<button class="btn sm" data-a="new">Створити</button>`) : ''}${card('', 'Разове', `${esc(c.price_single)} <small>грн</small>`, 'Одне запрошення', '<ul><li>' + WD.perk + '</li><li>Три базові теми</li>' + (WEB ? '' : '<li>1 фото</li>') + '<li>Надсилання посиланням</li></ul><button class="btn alt sm" data-a="new">Створити</button>')}${card('', 'Тиждень', `${esc(c.price_week)} <small>грн</small>`, 'Без обмежень 7 днів', `${PLAN_LIST}<button class="btn alt sm" data-a="buy" data-v="week">${planNow() ? 'Продовжити' : 'Обрати'}</button>`)}${card('best', 'Місяць', `${esc(c.price_month)} <small>грн</small>`, 'Без обмежень 30 днів', `${PLAN_LIST}<button class="btn sm" data-a="buy" data-v="month">${planNow() ? 'Продовжити' : 'Обрати'}</button>`)}</div><p class="small soft">Тариф вимикається сам, повторно нічого не списується.</p>`;
+}
+const pic = (th, src) => `<div class="im" style="${ab(th)}"><img src="${im(src)}" alt="" loading="lazy"></div>`;
+function vHome() {
+  if (D.sent) { D = blank(); PH = []; VO = ''; keep(); }
+  set(`${head()}<section class="hero"><h1 class="mark" style="--n:${Math.max(6, [...BRAND].length)}">${esc(BRAND)}</h1><div class="say"><p class="lead">${WD.lead}</p>
+  <div class="plaque"><input type="text" data-m="from" aria-label="Твоє ім'я" placeholder="Твоє ім'я" maxlength="40" autocomplete="given-name" value="${esc(D.from)}"><svg viewBox="-46 -40 92 78" aria-hidden="true"><path d="${HEART}" fill="#b3172f"/></svg><input type="text" data-g="0" data-k="name" aria-label="Ім'я гостя" placeholder="Ім'я гостя" maxlength="40" autocomplete="off" value="${esc(D.guests[0].name)}"></div>
+  <button class="btn wide" data-a="new">Створити запрошення</button><span class="small">${freeNow() ? 'Перше безкоштовно' : planNow() ? 'Тариф діє до ' + niceDay(ME.user.planUntil) : `Від ${esc(cfg().price_single)} грн`}</span></div></section>
+  <div class="wire"></div>
+  <section class="band stack"><h2>Куди покличеш?</h2><div class="gal">${Object.entries(TYPE).map(([k, t]) => `<button class="pic" style="${vars(t.th)}" data-a="start" data-v="${k}"><b>${t.name}</b><span>${t.ask}</span><img src="${img(k)}" alt="" loading="lazy"></button>`).join('')}</div><h3>Або візьми готовий привід</h3><div class="quick">${QUICK.map((q, i) => `<button data-a="quick" data-i="${i}">${q.ask}</button>`).join('')}</div></section>
+  <section class="band stack" style="padding-top:20px"><h2>Що побачить гість</h2><div class="tale">${WD.tale.map(([p, th, h, t]) => `<article>${pic(th, p)}<div><h3>${h}</h3><p class="soft">${t}</p></div></article>`).join('')}</div></section>
+  <section class="band stack"><h2>Ціни</h2>${plans()}</section>
+  <div class="wire"></div><section class="band stack"><h2>${WD.end}</h2><div><button class="btn" data-a="new">Створити запрошення</button></div>${legal()}</section>${ME.canLook ? '<a class="btn sm lookb" href="#/look">Інший вигляд</a>' : ''}`, { layout: 'home', stage: { type: 'home', theme: 'gold', view: 'hero', names: plate() } });
+}
+
+/* ───────── майстер ───────── */
+const STEPS = ['Куди покличеш?', 'Хто, коли й де', 'Твої слова', 'Оформлення', 'Перегляд', 'Останній крок'];
+const E = k => errs[k] ? `<span class="err">${esc(errs[k])}</span>` : '';
+const inp = (k, label, attrs = '') => `<label class="f">${label}<input type="text" data-m="${k}" value="${esc(D[k])}" class="${errs[k] ? 'bad' : ''}" ${attrs}>${E(k)}</label>`;
+const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button data-a="pick" data-k="${k}" data-v="${v}" aria-pressed="${D[k] === v}">${t}</button>`).join('')}</div>`;
+const proTag = () => fullNow() ? '' : ' <span class="tag">тариф</span>';
+const tile = (a, v, on, th, src, name, tag = '') => `<button class="tile" data-a="${a}" data-v="${v}" aria-pressed="${on}"><i style="${ab(th)}"><img src="${src}" alt="">${tag ? `<span class="tag">${tag}</span>` : ''}</i>${name}</button>`;
+/* гірлянда замість смужки поступу: на кожному кроці загоряється ще один вогник */
+const bulbs = n => { const x = i => 25 + i * 50, y = i => 9 + (i % 2) * 3; let d = 'M0 4'; for (let i = 0; i < 6; i++) d += `Q${x(i) - 25} ${y(i) + 9} ${x(i)} ${y(i)}`; return `<svg class="bulbs" viewBox="0 0 300 34" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="${n}" aria-label="Крок ${n} з 6"><path d="${d}Q288 18 300 5"/>${STEPS.map((_, i) => `<g class="${i < n ? 'on' : ''}"><circle class="h" cx="${x(i)}" cy="${y(i) + 7}" r="12"/><circle cx="${x(i)}" cy="${y(i) + 7}" r="5.500"/></g>`).join('')}</svg>`; };
+function check(step) {
+  errs = {}; const t = T();
+  if (step >= 1 && !t) errs.type = 'Обери тип запрошення.';
+  if (step >= 2 && t) {
+    if (!D.from.trim()) errs.from = 'Напиши своє ім\'я.';
+    D.guests.forEach((g, i) => { if (!g.name.trim()) errs['g' + i] = 'Напиши ім\'я гостя.'; });
+    if (D.whenBy === 'me' && !D.when) errs.when = 'Обери дату й час.'; else if (D.whenBy === 'me' && new Date(D.when) < new Date()) errs.when = 'Ця дата вже минула.';
+    if (D.placeBy === 'me' && !D.place.trim()) errs.place = 'Напиши, де зустрінетеся.';
+  }
+  if (step >= 3 && !D.text.trim()) errs.text = 'Напиши кілька слів або візьми готовий текст.';
+  return !Object.keys(errs).length;
+}
+const firstBad = n => { for (let s = 1; s <= Math.min(n, 3); s++) if (!check(s)) return s; errs = {}; return 0; };
+function vNew(n) {
+  const shown = errs, bad = n > 1 && firstBad(n - 1);
+  if (bad) return location.replace('#/new/' + bad);
+  pickTheme(); if (n === 5) return vPreview();
+  errs = shown; let b = '';
+  if (n === 1) b = `<div class="tiles">${Object.entries(TYPE).map(([k, t]) => tile('type', k, D.type === k, t.th, img(k), t.name)).join('')}</div>${E('type')}`;
+  if (n === 2) {
+    const t = T(), min = localIso(new Date());
+    b = `${inp('from', 'Від кого', 'maxlength="40" autocomplete="given-name" placeholder="Твоє ім\'я"')}
+    ${D.guests.map((g, i) => `<div class="${t.multi ? 'box ' : ''}stack t"><label class="f">${t.multi && D.guests.length > 1 ? 'Гість ' + (i + 1) : 'Кого запрошуєш'}<input type="text" maxlength="40" data-g="${i}" data-k="name" value="${esc(g.name)}" class="${errs['g' + i] ? 'bad' : ''}" placeholder="Ім'я">${E('g' + i)}</label>
+      ${t.multi ? `<label class="f">Особистий лист<textarea style="min-height:84px" maxlength="500" data-g="${i}" data-k="letter" placeholder="Необов'язково. Побачить лише цей гість">${esc(g.letter)}</textarea></label>${D.guests.length > 1 ? `<button class="link small" data-a="gdel" data-i="${i}">Прибрати гостя</button>` : ''}` : ''}</div>`).join('')}
+      ${t.multi && D.guests.length < cfg().max.guests ? '<button class="btn alt sm" data-a="gadd">Додати гостя</button>' : ''}
+    <div class="stack t"><h3>Коли</h3>${t.guestPicks ? seg('whenBy', [['me', 'Обираю я'], ['guest', 'Обирає гість']]) : ''}${D.whenBy === 'me' ? `<label class="f"><input type="datetime-local" aria-label="Дата й час" data-m="when" min="${min}" value="${esc(D.when)}" class="${errs.when ? 'bad' : ''}">${E('when')}</label>` : ''}</div>
+    <div class="stack t"><h3>Де</h3>${t.guestPicks ? seg('placeBy', [['me', 'Обираю я'], ['guest', 'Обирає гість']]) : ''}${D.placeBy === 'me' ? inp('place', '', 'aria-label="Місце" maxlength="120" placeholder="Адреса або назва закладу"') : ''}</div>
+    ${canOpt(D.type) ? `<div class="stack t"><h3>Чим займетеся</h3><p class="small soft">Необов'язково. Додай до 4 планів, гість обере один.</p>${(D.options || []).map((o, i) => `<div class="optrow"><input type="text" data-o="${i}" maxlength="40" value="${esc(o)}" placeholder="План ${i + 1}" aria-label="План ${i + 1}"><button class="btn alt sm" data-a="odel" data-i="${i}" aria-label="Прибрати план ${i + 1}">×</button></div>`).join('')}${(D.options || []).length < 4 ? `<div class="row">${IDEAS[D.type].filter(x => !(D.options || []).includes(x)).map(x => `<button class="chip" data-a="oadd" data-v="${x}">+ ${x}</button>`).join('')}<button class="chip" data-a="oadd" data-v="">+ Свій</button></div>` : ''}</div>` : ''}`;
+  }
+  if (n === 3) b = `<label class="f">Головне запитання<input type="text" data-m="ask" maxlength="70" value="${esc(D.ask || '')}" placeholder="${esc(TYPE[D.type].ask)}"></label>
+    <label class="f">Лист<textarea data-m="text" maxlength="700" style="min-height:180px;font-size:18px" class="${errs.text ? 'bad' : ''}" placeholder="Напиши так, як кажеш у житті">${esc(D.text)}</textarea>${E('text')}</label>
+    <div class="box stack t"><h3>Бракує слів?</h3><p class="small soft">Обери настрій і візьми готовий текст, його можна змінити.</p><div class="row">${[['tender', 'Ніжно'], ['funny', 'Весело'], ['short', 'Коротко']].map(([v, l]) => `<button class="chip" data-a="tone" data-v="${v}" aria-pressed="${tone === v}">${l}</button>`).join('')}</div><button class="btn alt sm" data-a="suggest">Підібрати текст</button></div>
+    ${WEB ? '' : `<div class="stack t"><h3>Голосове${proTag()}</h3>${VO ? voiceBox(VO) + '<div><button class="link small" data-a="vdel">Видалити й записати інше</button></div>' : micOk() ? '<p class="small soft">До 30 секунд. Живий голос чіпляє більше за текст.</p><div><button class="btn alt sm" data-a="vrec">Записати голосове</button></div>' : '<p class="small soft">Запис недоступний у цьому браузері. Потрібен захищений сайт (https) або цей комп\'ютер.</p>'}</div>`}
+    <div class="stack t"><h3>Запитання до гостя</h3><p class="small soft">Необов'язково. Гість відповість разом із «так».</p><input type="text" data-m="question" maxlength="120" aria-label="Запитання до гостя" value="${esc(D.question || '')}" placeholder="Наприклад: ${ASKS[0]}"><div class="row">${ASKS.map(x => `<button class="chip small" data-a="qset" data-v="${x}">${x}</button>`).join('')}</div></div>`;
+  if (n === 4) {
+    const maxP = cfg().max.photosPlan;
+    b = `<div class="themes">${Object.keys(THEME).map(k => tile('theme', k, D.theme === k, k, im('theme-' + k), THEME[k].name, TIER[cfg().themes[k]])).join('')}</div>
+    ${WEB ? '' : `<div class="stack t"><h3>Фото</h3><p class="small soft">До ${maxP} фото${fullNow() ? '' : ' на тарифі, 1 у разовому'}. Їх побачить кожен, хто має посилання.</p><div class="phs">${PH.map((p, i) => `<div class="ph"><img src="${p}" alt="Фото ${i + 1}"><button data-a="phdel" data-i="${i}" aria-label="Прибрати фото ${i + 1}"><i>×</i></button></div>`).join('')}${PH.length < maxP ? '<label class="ph add" aria-label="Додати фото">+<input type="file" id="file" accept="image/*" multiple hidden></label>' : ''}</div></div>`}
+    <div class="stack t"><h3>Кнопка «Ні»${proTag()}</h3>${seg('noMode', [['plain', 'Звичайна'], ['grow', 'Росте й лопається'], ['run', 'Тікає']])}<p class="small soft">${{ plain: 'Одне натискання, і відповідь надіслано.', grow: 'Росте з кожним натисканням, на п\'ятому лопається. Тоді тобі прийде відповідь «ні».', run: 'Чотири рази втікає з-під пальця, на п\'ятий здається.' }[D.noMode]}</p></div>
+    ${T().romantic ? `<label class="f"><h3>Секретне повідомлення${proTag()}</h3><textarea data-m="secret" maxlength="300" style="min-height:92px" placeholder="Відкриється лише після відповіді «так»">${esc(D.secret)}</textarea></label>` : ''}`;
+  }
+  if (n === 6) b = vSend(); if (n !== 6) errs = {};
+  const f = at !== 'new' + n; at = 'new' + n;
+  set(`${head()}<section class="panel ${f ? 'in' : ''}"><div class="dots" aria-hidden="true">${STEPS.map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>${bulbs(n)}<h1>${STEPS[n - 1]}</h1>${b}
+  <div class="foot">${n > 1 ? `<button class="btn alt back" data-a="step" data-n="${n - 1}">Назад</button>` : ''}${n < 6 ? `<button class="btn" data-a="next" data-n="${n}">Далі</button>` : `<button class="btn" data-a="create" ${accept ? '' : 'disabled'}>${fullNow() ? 'Отримати посилання' : `До оплати, ${esc(cfg()['price_' + product])} грн`}</button>`}</div></section>`,
+  { layout: n === 2 || n === 3 ? 'side plate' : 'side', theme: D.theme, stage: { type: D.type || 'date', theme: D.theme, names: plate(), wrap: n === 6, view: n === 6 ? 'gift' : 'full' } });
+}
+function lost() {
+  const l = [];
+  if (cfg().themes[D.theme] !== 'base') l.push(`тема «${THEME[D.theme].name}» (буде «Ранок»)`);
+  if (PH.length > 1) l.push(`${PH.length - 1} з ${PH.length} фото`);
+  if (VO) l.push('голосове'); if (D.noMode !== 'plain') l.push('особлива кнопка «Ні»'); if (D.secret.trim() && T().romantic) l.push('секретне повідомлення'); return l;
+}
+function vSend() {
+  const l = lost(), c = cfg(), opt = (v, t, s) => `<button class="opt" data-a="product" data-v="${v}" aria-pressed="${product === v}"><span><b>${t}</b><span class="small soft">${s}</span></span><span class="sum">${esc(c['price_' + v])} грн</span></button>`;
+  const pay = freeNow() ? '<div class="price best"><strong>0 <small>грн</small></strong><p>Це твоє перше запрошення, тому доступні всі функції.</p></div>'
+    : planNow() ? `<div class="price best"><strong>За тарифом</strong><p>Діє до ${niceDay(ME.user.planUntil)}. Доплачувати не треба.</p></div>`
+    : `<div class="stack t">${opt('single', 'Разове', l.length ? `<b class="small" style="display:inline">Не ввійде:</b> ${esc(l.join(', '))}` : 'Лише це запрошення')}${opt('week', 'Тиждень', 'Усі функції, без обмежень')}${opt('month', 'Місяць', 'Усі функції, без обмежень')}</div>`;
+  return `${pay}<label class="check"><input type="checkbox" id="accept" ${accept ? 'checked' : ''}><span>Приймаю <a href="#/doc/privacy">політику приватності</a>, <a href="#/doc/terms">умови користування</a> та <a href="#/doc/offer">публічну оферту</a></span></label>`;
+}
+async function shrink(f) {
+  const u = URL.createObjectURL(f);
+  try {
+    const im = new Image(); im.src = u; await im.decode(); const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = im.width * k; c.height = im.height * k; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .84);
+  } finally { URL.revokeObjectURL(u); }
+}
+
+/* ───────── подарунок і лист ───────── */
+let G = null; // { d, id, mode:'live'|'owner'|'draft', mood, no, gift }
+function vPreview() { G = { d: { ...D, guest: D.guests[0], photos: PH, voice: VO, hasSecret: !!D.secret.trim() && T().romantic, answer: null }, mode: 'draft', mood: 'ask', no: 0, gift: true }; vInvite(); }
+function meet(d) {
+  const w = d.answer === 'yes' && d.pickedWhen || d.when, p = d.answer === 'yes' && d.pickedPlace || d.place, t = w && new Date(w);
+  return `<div class="meet"><div class="day">${t ? `<b>${t.getDate()}</b>${t.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' }).replace(/^\d+\s*/, '')}` : '<b>?</b>дата за тобою'}</div><div class="any">${t ? `<h3>${t.toLocaleDateString('uk-UA', { weekday: 'long' }).replace(/^./, x => x.toUpperCase())}, ${pad(t.getHours())}:${pad(t.getMinutes())}</h3>` : ''}<p>${p ? esc(p) : 'Місце обираєш ти'}</p></div></div>`;
+}
+const noteIcon = () => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>${music.on ? '' : '<path d="M3 3l18 18"/>'}</svg>`;
+const muteLabel = () => (music.on ? 'Вимкнути' : 'Увімкнути') + ' музику';
+/* на GitHub Pages гість сам повертає відповідь автору */
+const ANS = { yes: 'Так!', no: 'На жаль, ні', maybe: 'Можливо, ще думаю' };
+function sendBack(d) {
+  const t = `${d.guest.name}: ${ANS[d.answer]}`;
+  return `<div class="box stack t"><h3>Надіслати відповідь</h3><div class="row"><a class="btn sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(d.back)}&text=${encodeURIComponent(t)}">Telegram</a>${navigator.share ? `<button class="btn alt sm" data-a="share" data-x="${esc(t)}" data-t="${esc(d.back)}">Інший застосунок</button>` : ''}<button class="btn alt sm" data-a="copy" data-t="${esc(d.back)}">Скопіювати</button></div></div>`;
+}
+async function vReply(t) {
+  let r; try { r = await Web.reply(t); await load(); } catch (e) { return set(page('Відповідь не відкрилася', `<p>${esc(e.message)}</p><a class="btn" href="#/">На головну</a>`)); }
+  side(`${esc(r.name)}: ${ANS[r.answer]}`, `${r.picked_when || r.picked_place ? `<p class="any">${esc([r.picked_when && niceWhen(r.picked_when), r.picked_place].filter(Boolean).join(', '))}</p>` : ''}${r.picked_option ? `<p class="any">План: <b>${esc(r.picked_option)}</b></p>` : ''}${r.reply ? `<p class="any quote">${r.question ? `<span class="soft">${esc(r.question)}</span><br>` : ''}«${esc(r.reply)}»</p>` : ''}<p class="small soft">${r.mine ? 'Відповідь збережено в розділі «Мої».' : 'Щоб відповідь з\'явилася в розділі «Мої», відкрий це посилання в браузері, де ти створював(ла) запрошення.'}</p><a class="btn" href="${r.mine ? '#/my' : '#/'}">${r.mine ? 'До моїх запрошень' : 'На головну'}</a>`, { type: r.type, theme: 'gold', mood: r.answer === 'yes' ? 'yes' : 'sad', names: ['', r.name] });
+  if (r.answer === 'yes') burst(innerWidth / 2, innerHeight * .3);
+}
+function vInvite() {
+  const { d, mode, mood: m } = G, t = TYPE[d.type], ro = mode !== 'live', from = esc(d.from), name = esc(d.guest.name || 'Гість'), sees = ro ? 'побачить' : 'вже бачить', send = WEB && !ro && d.back ? sendBack(d) : '', got = send ? `Залишився один крок: надішли відповідь, щоб ${from} її побачив(ла).` : '';
+  const body = m === 'pick' ? `<h1>Чудово! Ще одна дрібниця</h1>${d.whenBy === 'guest' ? `<label class="f">Коли тобі зручно?<input type="datetime-local" id="pw" min="${localIso(new Date())}" value="${esc(d.pickedWhen || '')}"></label>` : ''}${d.placeBy === 'guest' ? `<label class="f">Де зустрінемося?<input type="text" id="pp" maxlength="120" value="${esc(d.pickedPlace || '')}" placeholder="Адреса або назва закладу"></label>` : ''}${d.options?.length ? `<div class="stack t"><h3>Що обираєш?</h3><div class="row" id="po">${d.options.map(o => `<button class="chip" data-a="opick" data-v="${esc(o)}" aria-pressed="${d.pickedOption === o}">${esc(o)}</button>`).join('')}</div></div>` : ''}<label class="f">${d.question ? esc(d.question) : 'Хочеш щось додати?'}<textarea id="pr" maxlength="300" style="min-height:92px" placeholder="${d.question ? 'Твоя відповідь' : 'Необов\'язково'}">${esc(d.reply || '')}</textarea></label><span class="err" id="pe" role="alert"></span><button class="btn" data-a="pickok">Підтвердити</button><div><button class="link" data-a="mood" data-v="ask">Повернутися</button></div>`
+    : m === 'yes' ? `<h1>${t.yes}</h1><p>${got || `${from} ${sees} твою відповідь.`}</p>${send}${meet(d)}${d.pickedOption ? `<p>Ваш план: <b>${esc(d.pickedOption)}</b></p>` : ''}${d.hasSecret ? (G.open ? `<div class="pers any pop">${esc(d.secret)}</div>` : '<button class="seal2" data-a="secret">Тут є секрет. Торкнися</button>') : ''}`
+    : m === 'no' ? `<h1>Ех, шкода</h1><p>Зайчик трохи поплаче й заспокоїться. ${got || `${from} ${sees} твою відповідь.`}</p>${send}`
+    : m === 'maybe' ? `<h1>Зайчик чекатиме</h1><p>${got || `${from} ${sees}, що ти ще думаєш.`} Коли вирішиш, повернися за цим самим посиланням.</p>${send}`
+    : `<span class="to any">${name},</span><h1 class="any">${esc(d.ask || t.ask)}</h1>${d.voice ? voiceBox(photo(d.voice, 1)) : ''}<p class="txt any">${esc(d.text)}</p>${d.guest.letter ? `<div class="pers any">${esc(d.guest.letter)}</div>` : ''}${d.photos?.length ? `<div class="shots" tabindex="0" aria-label="Фото">${d.photos.map((p, i) => `<figure><img src="${mode === 'draft' ? p : esc(photo(p))}" alt="Фото ${i + 1} від автора"></figure>`).join('')}</div>` : ''}${meet(d)}<span class="sign any">${from}</span>`;
+  const ans = m === 'ask' ? `<div class="answers ${d.noMode === 'plain' || !d.noMode ? 'line' : ''}" ${mode === 'draft' ? 'style="position:static;padding-bottom:0"' : ''}><button class="btn yes" data-a="ans" data-v="yes">Так!</button><div class="two"><button class="btn alt" data-a="ans" data-v="maybe">Можливо</button><button class="btn alt no" data-a="ans" data-v="no">Ні</button></div></div>`
+    : m === 'pick' ? '' : `<button class="btn alt" data-a="mood" data-v="ask">${ro ? 'Назад до запрошення' : 'Змінити відповідь'}</button>`;
+  const links = mode === 'live' ? `<div class="legal"><a class="link" href="${ROOT}#/">Створити своє запрошення</a><a class="link" href="${ROOT}#/help/${WEB ? '' : esc(G.id)}">Поскаржитися</a></div>` : '';
+  set(`${ro ? `<div class="pv">Так це бачить гість. Реакція:<button class="link" data-a="mood" data-v="yes">на «так»</button><button class="link" data-a="mood" data-v="no">на «ні»</button></div>` : ''}<button class="mute" ${ro ? 'style="top:62px"' : ''} data-a="mute" aria-label="${muteLabel()}" ${G.gift ? 'hidden' : ''}>${noteIcon()}</button>
+  <section class="panel letter ${G.gift || G.seen ? '' : 'in'} ${G.seen ? 'swapin' : ''}">${body}${m === 'ask' ? links + ans : ans + links}${mode === 'draft' ? '<div class="foot"><button class="btn alt back" data-a="step" data-n="4">Змінити</button><button class="btn" data-a="next" data-n="5">Далі</button></div>' : ''}</section>
+  ${G.gift ? `<div class="gift"><div><span class="to any">${name},</span><h1 class="any">${WD.gift(from)}</h1></div><div><button class="btn" data-a="env">${WD.go[0]}</button>${ro ? '<button class="link" data-a="skip">Одразу до листа</button>' : ''}</div></div>` : ''}`,
+  { layout: G.gift ? 'gift' : 'side letter', theme: d.theme, stage: { type: d.type, theme: d.theme, mood: m === 'yes' ? 'yes' : m === 'no' || m === 'maybe' ? 'sad' : 'ask', names: [d.from, d.guest.name], wrap: G.gift, view: G.gift ? 'gift' : 'full' } });
+}
+function mood(m) { G.seen = 1; G.mood = m; G.no = 0; G.gift = false; if (m === 'yes') G.open = false; vInvite(); top_(); if (m === 'yes') { if (noGL) burst(innerWidth / 2, innerHeight * .3); navigator.vibrate?.([30, 40, 60]); } }
+async function answer(a, extra = {}) {
+  const r = await api('POST', `/api/i/${G.id}/answer`, { answer: a, ...extra });
+  Object.assign(G.d, { answer: a, secret: r.secret, back: r.back, pickedWhen: extra.when, pickedPlace: extra.place, pickedOption: extra.option, reply: extra.reply }); mood(a);
+}
+async function onAnswer(v, el) {
+  if (G.mode !== 'live') return toast('Це перегляд: відповісти може лише гість.');
+  if (v === 'no' && G.d.noMode !== 'plain') {
+    G.no++; const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (G.no < 5) {
+      if (G.d.noMode === 'grow') { el.style.transformOrigin = '100% 100%'; el.style.transform = `scale(${1 + G.no * .24})`; el.style.zIndex = 4; el.textContent = ['', 'Точно?', 'Ой, росту', 'Обережно', 'Зараз лусну!'][G.no]; }
+      else { const b = $('.answers').getBoundingClientRect(), o = el.style.translate.split(' ').map(parseFloat), l = r.left - (o[0] || 0), left = G.no % 2 ? b.left : b.right - r.width; el.style.transition = 'translate .25s ease-out'; el.style.zIndex = 4; el.style.translate = `${left - l}px ${[0, -76, -8, -150, -60][G.no]}px`; el.textContent = ['', 'Не впіймаєш', 'І тут ні', 'Я швидка!', 'Втомилася'][G.no]; }
+      navigator.vibrate?.(15); return;
+    }
+    el.style.visibility = 'hidden'; burst(cx, cy, 60, ['#fff3e8', '#ff9aac', '#f0b55f'], 10); await new Promise(r => setTimeout(r, 450));
+  }
+  if (v === 'yes' && (G.d.whenBy === 'guest' || G.d.placeBy === 'guest' || G.d.options?.length || G.d.question)) return mood('pick');
+  await answer(v);
+}
+async function openGuest(id) {
+  let d; try { d = await api('GET', '/api/i/' + id); } catch (e) { return set(`<section class="panel in"><h1>Запрошення не відкрилося</h1><p>${esc(e.message)}</p><a class="btn" href="${ROOT}#/">На головну</a></section>`, { layout: 'side', theme: 'lavender', stage: { type: 'walk', mood: 'sad', theme: 'lavender', names: ['', ''] } }); }
+  G = { d, id, mode: d.owner ? 'owner' : 'live', mood: d.owner ? 'ask' : d.answer || 'ask', no: 0, gift: d.owner || !d.answer }; vInvite();
+}
+/* Стрічка розв'язується, спалахують вогники, у романтичних типах виростає серце, потім з'являється лист */
+let skipLove = null;
+async function openGift() {
+  const g = G; if (!g?.gift || g.opening) return;
+  g.taps = (g.taps || 0) + 1; if (WD.taps > 1) music.hit(LK, g.taps); stage3d?.tap(g.taps); navigator.vibrate?.(25);
+  if (g.taps < WD.taps) { const b = $('.gift .btn'); if (b) b.textContent = WD.go[g.taps]; return; }
+  g.opening = true; const rom = cfg().types[g.d.type].romantic, gl = stage3d && !calm;
+  $('.gift')?.classList.add('bye'); document.body.classList.add('L-open'); music.start(g.d.type); navigator.vibrate?.(20); stage3d?.open();
+  if (gl) {
+    show({ ...scene, wrap: false, view: wide.matches ? 'full' : 'gift' }); await sleep(1300);
+    if (rom && g.gift && G === g) { try { await document.fonts.load(`700 60px '${WD.head}'`, 'Ятебелюб'); } catch {} const l = stage3d.love(['Я тебе', 'люблю']); skipLove = l.skip; await l.ready; skipLove = null; await sleep(420); }
+  } else { await sleep(calm ? 0 : 200); if (rom) await loveCard(); }
+  if (g.gift && G === g) toLetter();
+}
+function toLetter() {
+  G.gift = false; G.seen = 1; document.body.className = 'L-side L-letter'; $('.gift')?.remove(); $('.panel').classList.add('in'); const b = $('.mute'); b.hidden = false; b.innerHTML = noteIcon(); b.setAttribute('aria-label', muteLabel()); top_();
+  show({ ...scene, wrap: false, view: 'full' });
+}
+/* запасне серце для пристроїв без 3D */
+function loveCard() {
+  return new Promise(done => {
+    const l = document.createElement('div'); l.className = 'love pop'; l.innerHTML = `<svg class="beat" viewBox="-60 -50 120 100" role="img" aria-label="Я тебе люблю"><defs><linearGradient id="lg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ff5f82"/><stop offset="1" stop-color="#c20d35"/></linearGradient></defs><path d="${HEART}" transform="scale(1.300)" fill="url(#lg)"/><text text-anchor="middle" font-family="Unbounded,Rubik,sans-serif" font-weight="700" font-size="11.500" letter-spacing="-.4" fill="#fff8ef"><tspan x="0" y="-12">Я тебе</tspan><tspan x="0" y="3">люблю</tspan></text></svg>`; document.body.append(l);
+    const off = () => { if (l.dataset.x) return; l.dataset.x = 1; l.classList.remove('pop'); l.classList.add('out'); burst(innerWidth / 2, innerHeight / 2, 90); setTimeout(() => { l.remove(); done(); }, 380); }; l.onclick = off; setTimeout(off, 2200);
+  });
+}
+
+/* ───────── мої запрошення ───────── */
+const ST = { yes: ['yes', 'Так!'], no: ['no', 'Ні'], maybe: ['maybe', 'Можливо'] };
+const STAT = { pending: 'Чекає на оплату', active: '', expired: 'Термін посилання минув', blocked: 'Заблоковано через скаргу' };
+function vMy() {
+  const c = ME.invites.map(i => {
+    const pay = ME.payments.find(p => p.invite_id === i.id);
+    return `<article class="it"><header>${pic(TYPE[i.type].th, 'type-' + i.type)}<div style="padding-right:16px"><h3>${TYPE[i.type].name}</h3><p class="small soft">${i.data.when ? esc(niceWhen(i.data.when)) : 'Дату обирає гість'}</p>${STAT[i.status] ? `<p class="small"><b>${STAT[i.status]}</b></p>` : ''}</div></header><div class="in">
+    ${i.guests.map(g => `<div class="g"><div class="row sp"><b class="any">${esc(g.name)}</b>${g.answer ? `<span class="st ${ST[g.answer][0]}">${ST[g.answer][1]}${g.seen ? '' : ' <span class="badge">нове</span>'}</span>` : i.status === 'active' ? `<span class="soft small">${WEB ? 'Відповіді ще немає' : g.opened ? 'Відкрито, думає' : 'Ще не відкрито'}</span>` : ''}</div>${g.picked_option ? `<p class="small any">План: <b>${esc(g.picked_option)}</b></p>` : ''}${g.reply ? `<p class="small any quote">${i.data.question ? `<span class="soft">${esc(i.data.question)}</span><br>` : ''}«${esc(g.reply)}»</p>` : ''}${g.picked_when || g.picked_place ? `<p class="small any">${esc([g.picked_when && niceWhen(g.picked_when), g.picked_place].filter(Boolean).join(', '))}</p>` : ''}</div>`).join('')}
+    <div class="row sp" style="padding-top:14px">${i.status === 'active' ? `<a class="btn sm" href="#/share/${i.id}">Поділитися</a>${i.guests.some(g => g.answer === 'yes') ? `<button class="btn alt sm" data-a="story" data-v="yes" data-id="${i.id}">У сторіс</button>` : ''}` : i.status === 'pending' && pay ? `<a class="btn sm" href="#/pay/${pay.id}">${pay.status === 'claimed' ? 'Перевіряємо оплату' : 'Оплатити'}</a>` : '<span></span>'}<button class="link small" data-a="del" data-id="${i.id}">Видалити</button></div></div></article>`;
+  }).join('');
+  set(page('Мої запрошення', `${planNow() ? `<p>Тариф діє до ${niceDay(ME.user.planUntil)}.</p>` : ''}${ME.payments.filter(p => !p.invite_id && ['waiting', 'claimed', 'rejected'].includes(p.status) && p.product !== 'single').map(p => `<a class="box row sp" style="text-decoration:none" href="#/pay/${p.id}"><b>Тариф: ${p.product === 'week' ? 'тиждень' : 'місяць'}</b><span class="small">${{ waiting: 'Чекає на оплату', claimed: 'Перевіряємо', rejected: 'Переказ не знайдено' }[p.status]}</span></a>`).join('')}
+  ${c || '<p class="lead">Тут з\'являться твої запрошення й відповіді на них.</p>'}<div><button class="btn" data-a="new">Створити запрошення</button></div>
+  ${WEB ? `<div class="box stack t"><h3>Інший пристрій</h3><p class="small soft">Запрошення й відповіді зберігаються лише в цьому браузері. Не очищай його дані, щоб їх не втратити. Оплачений тариф можна відкрити й на іншому пристрої за кодом оплати.</p>${ME.payments.filter(p => p.status === 'paid' && p.product !== 'single').map(p => `<p>${WHAT[p.product]}: <b>${esc(p.code)}</b></p>`).join('')}<form id="cf" class="stack t"><label class="f">Код оплати<input type="text" id="cc" autocomplete="off" placeholder="7-ABCD2345"></label><button class="btn sm">Відкрити тариф</button></form></div>` : `<div class="box stack t"><h3>Інший пристрій</h3><p class="small soft">Запрошення прив'язані до цього браузера. Збережи ключ, щоб відкрити їх деінде. Хто має ключ, той має доступ до всього тут.</p><div class="row">${ME.user ? '<button class="btn alt sm" data-a="key">Скопіювати ключ</button>' : ''}<button class="link small" data-a="restore">У мене є ключ</button></div><form id="rf" class="stack t" hidden><label class="f">Ключ доступу<input type="text" id="rk" autocomplete="off"></label><button class="btn sm">Відновити</button></form></div>`}`));
+  if (ME.unread) api('POST', '/api/seen', {}).then(() => { ME.unread = 0; $('nav .badge')?.remove(); }).catch(() => {});
+}
+const local = () => /^(localhost|127\.|\[::1)/.test(location.hostname), lan = () => /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+function vShare(id) {
+  const i = ME.invites.find(x => x.id === id); if (!i || i.status !== 'active') return go('#/my'); const full = i.kind !== 'single';
+  side('Запрошення готове', `${WEB ? '<p class="box small">Запрошення вміщено в саме посилання, тому воно довге. Гість відповість і надішле тобі відповідь: відкрий її в цьому браузері.</p>' : LOCAL ? '<p class="box small"><b>Пробний режим.</b> Ти бачиш усе, як гість. Щоб отримати посилання для інших, запусти сайт на сервері.</p>' : local() || lan() ? `<p class="box small"><b>Сервіс поки без хостингу.</b> ${local() ? 'Це посилання відкриється лише на цьому комп\'ютері.' : 'Це посилання відкриється лише у твоїй мережі Wi-Fi.'}</p>` : ''}
+  ${i.guests.map((g, n) => { const u = WEB ? g.url : LOCAL ? '#/i/' + g.id : location.origin + '/i/' + g.id; return `<section class="box stack t"><h2 class="any">${esc(g.name)}</h2>${FILE ? `<div><a class="btn sm" href="${u}">Переглянути очима гостя</a></div></section>` : `<p class="small soft any">${esc(WEB ? u.slice(0, 64) + '…' : u)}</p><div class="row"><button class="btn sm" data-a="copy" data-t="${esc(u)}">Скопіювати</button><a class="btn sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(WD.sms)}">Telegram</a>${navigator.share ? `<button class="btn alt sm" data-a="share" data-t="${esc(u)}">Надіслати</button>` : ''}<a class="btn alt sm" href="${WEB ? esc(u) : '/i/' + g.id}" target="_blank">Переглянути</a>${full && !WEB ? `<button class="btn alt sm" data-a="qr" data-t="${esc(u)}" data-n="${n}">QR-серце</button><a class="btn alt sm" href="sms:?&body=${encodeURIComponent(WD.sms + ': ' + u)}">SMS</a>` : ''}</div><div id="qr${n}"></div></section>`}`; }).join('')}
+  ${i.guests.length > 1 ? '<p class="small soft">У кожного гостя своє посилання. Не переплутай, інакше хтось прочитає чужий лист.</p>' : ''}<button class="btn alt" data-a="story" data-v="ask" data-id="${i.id}">Картинка для сторіс</button><a class="btn alt" href="#/my">До моїх запрошень</a>`, { type: i.type, theme: i.data.theme, names: [i.data.from, i.guests[0]?.name], wrap: true, view: 'gift' });
+}
+
+/* ───────── ціни, оплата ───────── */
+const vPrices = () => set(page('Ціни', plans(), 'w'));
+const WHAT = { single: 'Разове запрошення', week: 'Тариф на тиждень', month: 'Тариф на місяць' };
+const marks = a => `<span class="marks">${a.map(x => `<span>${x}</span>`).join('')}</span>`;
+/* банк не завжди показує коментар, тож код можна надіслати й напряму */
+const tellCode = p => { const c = cfg().support_contact, tg = /^@?([A-Za-z]\w{4,31})$/.exec(c) || /^(?:https:\/\/)?t\.me\/(\w{5,32})$/.exec(c); return c ? `<p class="small">Забув(ла) коментар або банк його не показує? Надішли код: ${tg ? `<a href="https://t.me/${tg[1]}?text=${encodeURIComponent(`Переказ ${p.amount} грн, код ${p.code}`)}" target="_blank" rel="noopener">написати в Telegram</a>` : `<b class="any">${esc(c)}</b>`}.</p>` : ''; };
+function vPay(id) {
+  const p = ME.payments.find(x => x.id === +id); if (!p) return go('#/my');
+  const c = cfg(), inv = ME.invites.find(i => i.id === p.invite_id), ty = inv?.type || 'propose', th = inv?.data.theme || 'gold', st = m => ({ type: ty, theme: th, mood: m, names: inv ? [inv.data.from, inv.guests[0]?.name] : ['', ''] });
+  if (p.status === 'paid') return side('Оплачено', `<p>${p.product === 'single' ? 'Запрошення активне.' : `Тариф діє до ${niceDay(ME.user.planUntil)}.`}</p>${inv ? `<a class="btn" href="#/share/${p.invite_id}">Отримати посилання</a>` : '<button class="btn" data-a="new">Створити запрошення</button>'}`, st('yes'));
+  if (p.status === 'cancelled') return go('#/my');
+  if (back === p.id) return side('Перевіряємо оплату', '<div class="spin"></div><p>Чекаємо на підтвердження від банку, зазвичай це кілька секунд. Вкладку можна закрити: оплата зарахується сама.</p><div><button class="link" data-a="payagain">Обрати інший спосіб</button></div>', st('ask'));
+  if (p.status === 'claimed' && method !== 'again') return side('Перевіряємо переказ', `<p>Переказ підтверджує людина, тож це може зайняти трохи часу. Ця сторінка оновиться сама.</p>${WEB ? `<div class="box stack t"><span class="small soft">Твій код</span><span class="big">${esc(p.code)}</span>${tellCode(p)}</div><button class="btn" data-a="paycheck">Перевірити зараз</button>` : ''}${c.pay.mono || c.pay.liqpay ? '<div><button class="link" data-a="payagain">Ще не платив(ла), обрати інший спосіб</button></div>' : ''}`, st('ask'));
+  const M = []; if (c.pay.mono) M.push(['mono', c.pay.liqpay ? 'Google Pay, Apple Pay, картка' : 'Google Pay, Apple Pay або картка', 'Захищена сторінка monobank', ['Google Pay', 'Apple Pay', 'Visa', 'Mastercard']]);
+  if (c.pay.liqpay) M.push(['liqpay', c.pay.mono ? 'LiqPay і Приват24' : 'Google Pay, Apple Pay або картка', 'Захищена сторінка LiqPay', ['Google Pay', 'Apple Pay', 'Приват24', 'Visa', 'Mastercard']]);
+  if (c.pay.card) M.push(['card', 'Переказ на картку', 'Підтверджуємо вручну, не миттєво']);
+  if (p.status === 'revoked') return side('Доступ скасовано', '<p>Оплату за цим кодом скасовано. Якщо це помилка, напиши в підтримку.</p><a class="btn alt" href="#/help">Підтримка</a>', st('ask'));
+  if (!M.length) return side('Оплату ще не підключено', '<p>Запрошення збережено в розділі «Мої». Спробуй пізніше або напиши в підтримку.</p><a class="btn alt" href="#/help">Підтримка</a>', st('ask'));
+  if (!M.some(m => m[0] === method)) method = M[0][0];
+  side('Оплата', `<div class="row sp"><span>${WHAT[p.product]}</span><span class="big">${p.amount} грн</span></div>${p.status === 'rejected' ? '<p class="err">Переказ не знайдено. Перевір суму й дані платника або обери інший спосіб.</p>' : ''}
+  <div class="stack t">${M.map(([k, t, s, m]) => `<button class="opt" data-a="method" data-v="${k}" aria-pressed="${method === k}"><span><b>${t}</b><span class="small soft">${s}</span>${m ? marks(m) : ''}</span></button>`).join('')}</div>
+  ${method === 'card' ? `<div class="box stack t"><span class="small soft">Картка${c.card_owner ? ', ' + esc(c.card_owner) : ''}</span><span class="big">${esc(niceCard(c.card_number))}</span><span class="small soft">${WEB ? 'Обов\'язково додай цей код у коментар до переказу' : 'Код для коментаря до переказу'}</span><span class="big">${esc(p.code || ME.user.code)}</span><div class="row"><button class="btn alt sm" data-a="copy" data-t="${esc(c.card_number)}">Скопіювати номер</button><button class="btn alt sm" data-a="copy" data-t="${esc(p.code || ME.user.code)}">Скопіювати код</button></div></div>
+  <form id="pf" class="stack" data-id="${p.id}">${WEB ? tellCode(p) : `<label class="f">Хто переказав<input type="text" id="payer" maxlength="80" value="${esc(p.payer || ME.user.code)}"><span class="small soft">Код із коментаря або ПІБ власника картки</span></label>`}<button class="btn">Я переказав(ла) гроші</button></form>`
+    : `<button class="btn" data-a="payon" data-id="${p.id}">Оплатити ${p.amount} грн</button><p class="small soft">Дані картки вводяться на сторінці платіжного сервісу, ми їх не бачимо й не зберігаємо. Google Pay та Apple Pay з'являться там, якщо їх підтримує твій пристрій.</p>`}`, st('ask'));
+}
+
+/* ───────── підтримка й документи ───────── */
+function vHelp(gid) {
+  if (WEB) { const c = cfg().support_contact, iss = `https://github.com/${SITE.repo}/issues/new`; return set(page('Підтримка', `<p>Напиши, що саме ти робиш, що мало статися і що сталося натомість. Якщо питання про оплату, додай код.</p>${c ? `<p class="big any">${esc(c)}</p>` : `<p>Поки що звернення приймаємо на GitHub. Вони відкриті для всіх, тож не пиши там особистих даних.</p><a class="btn" target="_blank" rel="noopener" href="${iss}">Написати на GitHub</a>`}`)); }
+  set(page('Підтримка', `<p>${cfg().support_contact ? `Напиши тут або на ${esc(cfg().support_contact)}.` : 'Опиши, що сталося, і ми відповімо на твій контакт.'}</p><form id="hf" class="stack" data-g="${esc(gid || '')}"><label class="f">Тема<select id="ht"><option value="payment">Оплата</option><option value="link">Посилання не відкривається</option><option value="content" ${gid ? 'selected' : ''}>Скарга на запрошення</option><option value="other">Інше</option></select></label>
+  <label class="f">Що сталося<textarea id="hb" maxlength="2000" placeholder="Що ти робиш, що мало статися і що сталося натомість"></textarea></label><label class="f">Куди відповісти<input type="text" id="hc" maxlength="100" placeholder="Телефон, пошта або Telegram"></label><span class="err" id="he" role="alert"></span><button class="btn">Надіслати</button></form>`));
+}
+function vDoc(k) {
+  const c = cfg(), who = esc(c.owner_name || '[власник не вказаний]'), ct = esc(c.support_contact || 'розділ «Підтримка»');
+  const life = +c.link_days ? `Посилання діє ${esc(c.link_days)} дн. від активації.` : 'Посилання діє, доки автор не видалить запрошення.';
+  const docs = {
+    privacy: ['Політика приватності', `<p>Дані обробляє ${who}. Зв'язок: ${ct}.</p><h3>Що ми зберігаємо</h3><ul><li>імена, тексти, фото, голосові, відповіді гостей, дату й місце, які вводить автор;</li><li>відповідь гостя та обрані ним дату й місце, а також час відкриття запрошення;</li><li>суму, час і спосіб оплати, а для переказу ще ПІБ або код платника. Даних картки ми не отримуємо;</li><li>звернення до підтримки й залишений контакт.</li></ul><h3>Файли cookie</h3><p>Один файл cookie впізнає твій браузер, щоб показувати твої запрошення. Реклами й сторонньої аналітики немає.</p><h3>Хто це бачить</h3><p>Запрошення бачить кожен, хто має посилання. Відповідь бачить автор. Платіжному сервісу передаємо лише суму й номер замовлення. Більше нікому дані не продаємо й не передаємо, крім випадків, передбачених законом.</p><h3>Видалення</h3><p>Кнопка «Видалити» в розділі «Мої» одразу стирає запрошення, фото й відповіді. Щоб видалити решту даних, напиши в підтримку. Неоплачені запрошення стираються через 7 днів.</p>`],
+    terms: ['Умови користування', `<h3>Що можна</h3><p>Створювати запрошення для знайомих людей і надсилати їх особисто.</p><h3>Чого не можна</h3><ul><li>погрожувати, ображати, переслідувати чи видавати себе за іншу людину;</li><li>додавати чужі фото без згоди, інтимні зображення або незаконний вміст;</li><li>розсилати спам чи збирати чужі дані.</li></ul><h3>Відповідь гостя</h3><p>Гість вільно обирає «так», «ні» або «можливо» й може змінити рішення. Ефекти кнопки «Ні» жартівливі: відповідь «ні» завжди доходить до автора.</p><h3>Скарги</h3><p>На запрошення можна поскаржитися кнопкою внизу. Якщо воно порушує умови, ми його заблокуємо.</p><h3>Доступ</h3><p>${life} Доступ до розділу «Мої» прив'язаний до браузера, тому збережи ключ.</p>`],
+    offer: ['Публічна оферта', `<p>${who} пропонує послугу створення електронних запрошень на умовах нижче. Оплата означає згоду з ними.</p><h3>Послуга й ціна</h3><ul><li>перше запрошення: безкоштовно;</li><li>разове: ${esc(c.price_single)} грн, базова тема, 1 фото, посилання;</li><li>тариф: ${esc(c.price_week)} грн за 7 днів або ${esc(c.price_month)} грн за 30 днів, усі функції.</li></ul><h3>Оплата</h3><p>${c.pay.mono || c.pay.liqpay ? 'Через платіжний сервіс або переказом на картку, залежно від доступних способів.' : 'Переказом на картку з кодом у коментарі.'} Послуга починає діяти після підтвердження оплати. Тариф завершується автоматично й сам не продовжується. Надіслані за тарифом запрошення працюють і після його завершення.</p><h3>Повернення</h3><p>Якщо послугу не надано з вини сервісу, кошти повертаємо повністю. Для цього напиши в підтримку й укажи свій код.</p><h3>Реквізити</h3><p>${who}. Зв'язок: ${ct}.</p>`],
+  };
+  if (WEB) {
+    docs.privacy[1] = `<p>Сайт веде ${who}. Зв'язок: ${ct}.</p><h3>Де твої дані</h3><ul><li>запрошення й відповіді зберігаються у твоєму браузері та в самому посиланні. Бази даних сайт не має;</li><li>кожен, хто має посилання, може прочитати все, що в ньому є, зокрема секретне повідомлення;</li><li>для оплати ти передаєш код і робиш переказ у своєму банку. Дані твоєї картки ми не отримуємо;</li><li>список підтверджених кодів відкритий, але містить лише їхні відбитки, суму й дату, без імен.</li></ul><h3>Сторонні сервіси</h3><p>Сайт розміщено на GitHub Pages, тож GitHub бачить технічні дані, як-от IP-адресу. Реклами й аналітики немає.</p><h3>Видалення</h3><p>Кнопка «Видалити» прибирає запрошення з твого браузера. Уже надіслане посилання відкликати не можна.</p>`;
+    docs.terms[1] = docs.terms[1].replace(/<h3>Скарги[\s\S]*/, '<h3>Скарги</h3><p>Якщо тобі надіслали образливе запрошення, напиши в підтримку.</p><h3>Доступ</h3><p>Запрошення й відповіді прив\'язані до браузера. Тариф на іншому пристрої відкриває код оплати. Надіслане посилання працює без обмеження в часі.</p>').replace('відповідь «ні» завжди доходить до автора', 'відповісти «ні» можна завжди');
+    docs.offer[1] = docs.offer[1].replace('базова тема, 1 фото, посилання', 'базова тема, посилання');
+  }
+  const d = docs[k] || docs.terms; set(page(d[0], `<div class="doc stack t">${d[1]}</div><button class="btn alt" data-a="back">Назад</button>`));
+}
+
+/* ───────── адмінка ───────── */
+let AT = 'payments', AD = null;
+async function vAdmin() {
+  try { AD = await api('GET', '/api/admin/data'); } catch (e) {
+    if (e.status !== 401) return toast(e.message);
+    return set(`<div class="page stack" style="max-width:460px;min-height:100svh;align-content:center"><h1>Адмінка</h1><form id="lf" class="stack"><label class="f">Пароль<input type="password" id="lp" autocomplete="current-password"></label><span class="err" id="le" role="alert"></span><button class="btn">Увійти</button></form></div>`);
+  }
+  drawAdmin();
+}
+function drawAdmin() {
+  const d = AD, P = { single: 'Разове', week: 'Тиждень', month: 'Місяць' }, tm = t => new Date(t).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const tbl = (h, rows, none) => rows.length ? `<div class="tblw"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p>${none}</p>`;
+  const tabs = { payments: ['Оплати', d.payments.filter(p => p.status === 'claimed').length], complaints: ['Скарги', d.complaints.filter(c => c.status === 'new').length], invites: ['Запрошення', 0], pay: ['Способи оплати', d.refunds.length], settings: ['Тарифи й дані', 0] };
+  const F = (k, l, h = '') => `<label class="f">${l}<input type="text" name="${k}" value="${esc(d.settings[k])}">${h ? `<span class="small soft">${h}</span>` : ''}</label>`;
+  const body = {
+    payments: () => tbl(['Коли', 'Код', 'Платник', 'Що', 'Сума', ''], d.payments.map(p => [tm(p.created), `<b>${esc(p.code)}</b>`, esc(p.payer || 'ще не вказано'), P[p.product], p.amount + ' грн', p.status === 'paid' ? `<b class="st yes">Оплачено</b>${p.online ? `<br><span class="small soft">${esc(p.online.replace('mono', 'monobank').replace('liqpay', 'LiqPay').replace('google', 'Google Pay').replace('apple', 'Apple Pay').replace(' pan', ' картка').replace('gpay', 'Google Pay').replace('apay', 'Apple Pay').replace(' card', ' картка'))}</span>` : ''}` : `<div class="row"><button class="btn sm" data-a="apay" data-id="${p.id}" data-ok="1">Підтвердити</button>${p.status === 'claimed' ? `<button class="link small" data-a="apay" data-id="${p.id}">Не знайдено</button>` : `<span class="soft small">${p.status === 'rejected' ? 'Відхилено' : 'Ще не платив(ла)'}</span>`}</div>`]), 'Платежів ще немає.'),
+    complaints: () => tbl(['Коли', 'Тема', 'Опис', 'Контакт', ''], d.complaints.map(c => [tm(c.created), { payment: 'Оплата', link: 'Посилання', content: 'Скарга', other: 'Інше' }[c.topic], `<div style="min-width:220px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.body)}</div>${c.invite_id ? `<span class="small soft">Запрошення ${esc(c.invite_id)}</span>` : ''}`, esc(c.contact), `<button class="link small" data-a="acomp" data-id="${c.id}" data-done="${c.status === 'new' ? 1 : ''}">${c.status === 'new' ? 'Вирішено' : 'Відкрити знову'}</button>`]), 'Скарг немає.'),
+    invites: () => '<p class="small soft">Тексти, імена й фото тут навмисно не показуються.</p>' + tbl(['Коли', 'Номер', 'Тип', 'Автор', 'Відповіді', ''], d.invites.map(i => [tm(i.created), esc(i.id), TYPE[i.type].name, esc(i.code), `${i.answers} з ${i.guests}`, i.status === 'pending' ? 'Чекає на оплату' : `<button class="link small" data-a="ablock" data-id="${esc(i.id)}" data-b="${i.status === 'active' ? 1 : ''}">${i.status === 'active' ? 'Заблокувати' : 'Розблокувати'}</button>`]), 'Запрошень ще немає.'),
+    pay: () => `${d.refunds.length ? `<div class="box stack t"><h3>Треба повернути гроші</h3><p class="small">Ці оплати надійшли, але зарахувати їх нікуди: платіж уже закрито або сума інша. Поверни їх у кабінеті сервісу.</p>${d.refunds.map(k => `<div class="row sp"><span class="any">${tm(k.created)}, ${esc(k.code)}, ${k.amount} грн, ${esc(k.ext_id)}</span><button class="btn alt sm" data-a="aref" data-id="${esc(k.id)}">Повернуто</button></div>`).join('')}</div>` : ''}<div class="cols">${d.pay.mono ? `
+      <div class="price"><div class="row sp"><h3>monobank</h3>${d.pay.mono ? '<b class="st yes">Підключено</b>' : ''}</div><p class="small soft">Google Pay, Apple Pay і картки. Потрібен ФОП або компанія.</p>${d.pay.mono ? '<button class="btn alt sm" data-a="akey" data-v="mono" data-off="1">Вимкнути</button>' : '<p class="small">Підключи еквайринг у кабінеті <a href="https://web.monobank.ua" target="_blank" rel="noopener">web.monobank.ua</a>, створи токен і встав його сюди.</p><label class="f">Токен<input type="password" id="k-mono" autocomplete="off"></label><button class="btn sm" data-a="akey" data-v="mono">Перевірити й підключити</button>'}</div>` : ''}${d.pay.liqpay ? `
+      <div class="price"><div class="row sp"><h3>LiqPay</h3>${d.pay.liqpay ? `<b class="st yes">${d.test ? 'Тестовий режим' : 'Підключено'}</b>` : ''}</div><p class="small soft">Google Pay, Apple Pay, Приват24 і картки.</p>${d.pay.liqpay ? `${d.test ? '<p class="small">Ключі тестові: гроші не списуються, а запрошення активуються.</p>' : ''}<button class="btn alt sm" data-a="akey" data-v="liqpay" data-off="1">Вимкнути</button>` : '<p class="small">Створи компанію на <a href="https://www.liqpay.ua" target="_blank" rel="noopener">liqpay.ua</a> і скопіюй пару ключів. Для проби підійдуть тестові.</p><label class="f">Публічний ключ<input type="text" id="k-pub" autocomplete="off"></label><label class="f">Приватний ключ<input type="password" id="k-prv" autocomplete="off"></label><button class="btn sm" data-a="akey" data-v="liqpay">Підключити</button>'}</div>` : ''}
+      <div class="price"><div class="row sp"><h3>Переказ на картку</h3>${d.pay.card ? '<b class="st yes">Увімкнено</b>' : ''}</div><p class="small soft">Без договору, але кожен переказ підтверджуєш вручну у вкладці «Оплати».</p><button class="btn alt sm" data-a="atab" data-v="settings">Вказати картку</button></div></div>`,
+    settings: () => `<form id="sf" class="stack"><div class="set">${F('price_single', 'Разове, грн')}${F('price_week', 'Тиждень, грн')}${F('price_month', 'Місяць, грн')}${F('card_number', 'Номер картки', 'Для ручних переказів. Порожньо: спосіб вимкнено')}${F('card_owner', 'Отримувач переказу')}${F('owner_name', 'Власник сервісу для документів', 'ФОП або ПІБ')}${F('support_contact', 'Контакт підтримки')}${F('link_days', 'Скільки днів діє посилання', '0 означає без обмеження')}</div><button class="btn">Зберегти</button></form>`,
+  }[AT]();
+  set(`<div class="page w stack" style="padding-top:36px"><div class="row sp"><h1>Адмінка</h1><button class="link" data-a="alogout">Вийти</button></div><div class="nums">${[[d.stats.income + ' грн', 'отримано'], [d.stats.invites, 'активних запрошень'], [d.stats.answers, 'відповідей'], [d.stats.users, 'авторів']].map(([a, b]) => `<div><b>${a}</b><span class="small soft">${b}</span></div>`).join('')}</div>
+  <div class="row">${Object.entries(tabs).map(([k, [l, n]]) => `<button class="chip" data-a="atab" data-v="${k}" aria-pressed="${AT === k}">${l}${n ? `<span class="badge">${n}</span>` : ''}</button>`).join('')}</div>${body}</div>`);
+}
+
+/* адмінка на GitHub Pages */
+async function vWebAdmin() {
+  const lay = b => set(`<div class="page stack" style="padding-top:36px;max-width:860px">${b}</div>`);
+  if (Web.admin.on()) try { AD = await Web.admin.data(); } catch (e) { toast(e.message); if (e.status !== 401) return lay(`<h1>Адмінка</h1><p>${esc(e.message)}</p><div class="row"><button class="btn sm" data-a="wout">Ввести інший ключ</button></div>`); }
+  if (!Web.admin.on()) { const u = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: BRAND + ' admin', target_name: SITE.repo.split('/')[0], expires_in: 90, contents: 'write' });
+    return lay(`<h1>Адмінка</h1><p>Увійти може лише власник сайту, за своїм ключем GitHub.</p><form id="wl" class="stack"><label class="f">Ключ GitHub<input type="password" id="wt" autocomplete="current-password"></label><span class="err" id="we" role="alert"></span><button class="btn">Увійти</button></form><div class="box stack t"><h3>Де взяти ключ</h3><ol class="stack t" style="padding-left:20px"><li><a href="${esc(u)}" target="_blank" rel="noopener">Відкрий сторінку створення ключа</a> й увійди у свій GitHub.</li><li>У Repository access обери Only select repositories, а в списку ${esc(SITE.repo.split('/')[1])}.</li><li>У Permissions має стояти Contents: Read and write.</li><li>Натисни Generate token, скопіюй ключ і встав сюди.</li></ol><p class="small soft">Нікому його не показуй: з ним можна змінити сайт і номер картки. Сторінка забуде ключ, коли закриєш вкладку, тож збережи його в менеджері паролів.</p></div><a class="link" href="#/">На головну</a>`); }
+  const g = Object.entries(AD.grants).sort((a, b) => b[1].t - a[1].t), F = (k, l, h = '') => `<label class="f">${l}<input type="text" name="${k}" value="${esc(AD.settings[k])}">${h ? `<span class="small soft">${h}</span>` : ''}</label>`;
+  lay(`<div class="row sp"><h1>Адмінка</h1><button class="link" data-a="wout">Вийти</button></div><div class="nums"><div><b>${g.reduce((n, x) => n + (+x[1].a || 0), 0)} грн</b><span class="small soft">підтверджено</span></div><div><b>${g.length}</b><span class="small soft">доступів видано</span></div></div>
+  <form id="wg" class="box stack"><h2>Дати доступ</h2><p class="small soft">Знайди переказ у своєму банку, перевір суму та введи код із коментаря. На початку коду видно, за що платили: 1 це разове (${esc(AD.settings.price_single)} грн), 7 це тиждень (${esc(AD.settings.price_week)} грн), 30 це місяць (${esc(AD.settings.price_month)} грн).</p><label class="f">Код із переказу<input type="text" id="wc" autocomplete="off" autocapitalize="characters" placeholder="7-ABCD2345"></label><span class="err" id="we" role="alert"></span><button class="btn">Дати доступ</button></form>
+  <h2>Видані доступи</h2>${g.length ? `<div class="tblw"><table><thead><tr><th>Коли</th><th>Код</th><th>Що</th><th>Сума</th><th></th></tr></thead><tbody>${g.map(([h, x]) => `<tr><td>${new Date(x.t).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</td><td><b>${esc(x.n)}</b></td><td>${esc(WHAT[x.p])}</td><td>${esc(x.a)} грн</td><td><button class="link small" data-a="wrev" data-id="${esc(h)}">Скасувати</button></td></tr>`).join('')}</tbody></table></div>` : '<p>Поки що нікому.</p>'}
+  <h2>Ціни й дані</h2><form id="ws" class="stack"><div class="set">${F('price_single', 'Разове, грн')}${F('price_week', 'Тиждень, грн')}${F('price_month', 'Місяць, грн')}${F('card_number', 'Номер картки', 'Її побачить кожен, хто платить')}${F('card_owner', 'Отримувач переказу')}${F('support_contact', 'Контакт для покупців', 'Наприклад, @нік у Telegram')}${F('owner_name', 'Власник сервісу для документів', 'ФОП або ПІБ')}</div><button class="btn">Зберегти</button><p class="small soft">Для відвідувачів зміни з'являться протягом 5 хвилин.</p></form><a class="link" href="#/">На головну</a>`);
+}
+
+/* ───────── дії ───────── */
+const redraw = () => { const y = scrollY; render(); scrollTo(0, y); };
+const ACT = {
+  start: el => { at = ''; accept = false; ACT.type(el); },
+  new: () => { if (D.sent) { D = blank(); PH = []; VO = ''; keep(); } accept = false; go('#/new/1'); },
+  type: el => { D.type = el.dataset.v; delete errs.type; const t = T(); if (!t.multi) D.guests = [{ name: D.guests[0].name, letter: '' }]; if (!t.guestPicks) D.whenBy = D.placeBy = 'me'; if (!canOpt(D.type)) D.options = []; if (!t.romantic) D.secret = ''; pickTheme(); keep(); if (at === 'new1') redraw(); else go('#/new/2'); },
+  step: el => go('#/new/' + el.dataset.n),
+  next: el => { const n = +el.dataset.n; if (n <= 3 && !check(n)) { render(); const b = $('.bad') || $('.err'); b?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); b?.focus?.({ preventScroll: true }); errs = {}; return; } go('#/new/' + (n + 1)); },
+  pick: el => { D[el.dataset.k] = el.dataset.v; keep(); redraw(); },
+  theme: el => { D.theme = el.dataset.v; D.themed = 1; keep(); redraw(); },
+  tone: el => { tone = el.dataset.v; redraw(); },
+  suggest: async () => { D.text = (await api('POST', '/api/text', { type: D.type, tone, not: D.text })).text; keep(); redraw(); },
+  gadd: () => { D.guests.push({ name: '', letter: '' }); keep(); redraw(); $$('[data-k=name]').at(-1).focus(); },
+  gdel: el => { D.guests.splice(+el.dataset.i, 1); keep(); redraw(); },
+  phdel: el => { PH.splice(+el.dataset.i, 1); redraw(); },
+  product: el => { product = el.dataset.v; redraw(); },
+  create: async () => {
+    const r = await api('POST', '/api/invites', { data: { ...D, options: (D.options || []).filter(o => o.trim()) }, photos: PH, voice: VO, accept, product });
+    D.sent = true; keep(); await load(); go(r.payment ? '#/pay/' + r.payment : '#/share/' + r.id); if (!r.payment) burst(innerWidth / 2, innerHeight * .3);
+  },
+  ans: el => onAnswer(el.dataset.v, el), mood: el => mood(el.dataset.v), env: () => { openGift(); }, skip: () => { stage3d?.open(); toLetter(); },
+  pickok: async () => {
+    const w = $('#pw')?.value, p = $('#pp')?.value.trim();
+    if ($('#pw') && (!w || new Date(w) < new Date())) return $('#pe').textContent = 'Обери дату й час, які ще не минули.';
+    if ($('#pp') && !p) return $('#pe').textContent = 'Напиши, де зустрінемося.'; if ($('#po') && !G.d.pickedOption) return $('#pe').textContent = 'Обери один із планів.'; await answer('yes', { when: w, place: p, option: G.d.pickedOption || '', reply: $('#pr')?.value.trim() || '' });
+  },
+  quick: el => { ACT.new(); const { type, ...q } = QUICK[el.dataset.i]; D = { ...blank(), from: D.from, guests: [D.guests[0]], type, ...q, options: [...q.options] }; pickTheme(); keep(); go('#/new/2'); },
+  oadd: el => { (D.options ||= []).push(el.dataset.v); keep(); redraw(); if (!el.dataset.v) $$('[data-o]').at(-1).focus(); }, odel: el => { D.options.splice(+el.dataset.i, 1); keep(); redraw(); },
+  qset: el => { D.question = el.dataset.v; keep(); redraw(); }, vrec: () => record(), vdel: () => { VO = ''; redraw(); },
+  vplay: el => { const a = el.parentElement.querySelector('audio'), done = () => { el.innerHTML = PLAY; el.parentElement.classList.remove('on'); }; if (!a.paused) { a.pause(); return done(); } if (music.on) { music.stop(); const m = $('.mute'); if (m) m.innerHTML = noteIcon(); } a.onended = done; el.innerHTML = STOP; el.parentElement.classList.add('on'); return a.play().catch(() => { done(); throw new Error('Не вдалося відтворити голосове.'); }); },
+  opick: el => { G.d.pickedOption = el.dataset.v; $$('#po .chip').forEach(b => b.setAttribute('aria-pressed', b === el)); $('#pe').textContent = ''; },
+  story: el => { const i = ME.invites.find(x => x.id === el.dataset.id), y = el.dataset.v === 'yes', g = i.guests.find(g => g.answer === 'yes') || i.guests[0]; return story(i.type, y ? 'sunset' : i.data.theme, y ? 'Мені сказали «так»!' : i.data.ask || TYPE[i.type].ask, `${i.data.from} і ${g.name}`, y ? 'mood-yes' : 'type-' + i.type); },
+  secret: el => { G.open = true; const r = el.getBoundingClientRect(); vInvite(); burst(r.left + r.width / 2, r.top, 40); },
+  mute: el => { music.on ? music.stop() : music.start(G.d.type); el.innerHTML = noteIcon(); el.setAttribute('aria-label', muteLabel()); },
+  copy: el => copy(el.dataset.t), share: el => navigator.share({ title: BRAND, text: el.dataset.x || WD.sms, url: el.dataset.t }).catch(() => {}),
+  qr: el => { const b = $('#qr' + el.dataset.n); if (b.firstChild) return b.innerHTML = ''; b.className = 'stack t'; const c = document.createElement('canvas'); c.className = 'qr'; drawQrHeart(c, el.dataset.t); const a = document.createElement('a'); a.className = 'btn sm'; a.textContent = 'Зберегти картинку'; a.download = 'pidemo-qr.png'; a.href = c.toDataURL('image/png'); b.append(c, a); },
+  del: async el => { if (!confirm((WEB ? 'Видалити запрошення й відповіді з цього браузера? Уже надіслане посилання й далі відкриватиметься.' : 'Видалити запрошення разом із фото й відповідями? Посилання перестане працювати.'))) return; await api('DELETE', '/api/invites/' + el.dataset.id); await load(); redraw(); },
+  key: async () => copy((await api('POST', '/api/key', {})).key), restore: () => { $('#rf').hidden = false; $('#rk').focus(); },
+  buy: async el => { const r = await api('POST', '/api/payments', { product: el.dataset.v }); await load(); go('#/pay/' + r.id); },
+  back: () => history.back(),
+  paycheck: async () => { await Web.fresh(); await load(); render(); if (/^#\/pay/.test(location.hash) && !$('.stack .st') && ME.payments.some(p => p.id === +location.hash.split('/')[2] && p.status === 'claimed')) toast('Поки не підтверджено. Спробуй трохи згодом.'); },
+  wrev: async el => { if (!confirm('Скасувати цей доступ?')) return; await Web.admin.revoke(el.dataset.id); toast('Скасовано'); vWebAdmin(); }, wout: () => { Web.admin.logout(); vWebAdmin(); },
+  method: el => { method = el.dataset.v; redraw(); }, payagain: () => { back = 0; method = 'again'; redraw(); },
+  payon: async el => {
+    el.disabled = true; el.textContent = 'Відкриваємо оплату…';
+    try {
+      const r = await api('POST', `/api/payments/${el.dataset.id}/checkout`, { provider: method });
+      if (r.paid) { await load(); return render(); }
+      if (!r.fields) return location.assign(r.url);
+      const f = document.createElement('form'); f.method = 'POST'; f.action = r.url; f.acceptCharset = 'utf-8'; for (const k in r.fields) { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = r.fields[k]; f.append(i); } document.body.append(f); HTMLFormElement.prototype.submit.call(f);
+    } catch (e) { redraw(); throw e; }
+  },
+  akey: async el => { const p = el.dataset.v; if (el.dataset.off) { if (!confirm('Вимкнути цей спосіб оплати?')) return; await api('POST', '/api/admin/keys', { provider: p, off: true }); } else { const r = await api('POST', '/api/admin/keys', p === 'mono' ? { provider: p, token: $('#k-mono').value } : { provider: p, public: $('#k-pub').value, private: $('#k-prv').value }); toast('Підключено' + (r.name ? ': ' + r.name : '')); } vAdmin(); },
+  aref: async el => { if (!confirm('Гроші вже повернено платнику?')) return; await api('POST', '/api/admin/refunds/' + el.dataset.id, {}); vAdmin(); },
+  atab: el => { AT = el.dataset.v; drawAdmin(); }, alogout: async () => { await api('POST', '/api/admin/logout', {}); vAdmin(); },
+  apay: async el => { if (el.dataset.ok && !confirm('Гроші справді надійшли на картку?')) return; await api('POST', '/api/admin/payments/' + el.dataset.id, { ok: !!el.dataset.ok }); vAdmin(); },
+  acomp: async el => { await api('POST', '/api/admin/complaints/' + el.dataset.id, { done: !!el.dataset.done }); vAdmin(); },
+  ablock: async el => { await api('POST', '/api/admin/invites/' + el.dataset.id, { block: !!el.dataset.b }); vAdmin(); },
+};
+let busy = false;
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-a]'); if (!el || busy) return; busy = true;
+  try { await ACT[el.dataset.a](el); } catch (x) { console.error(x); toast(x.message); } finally { busy = false; }
+});
+document.addEventListener('input', e => {
+  const t = e.target; if (t.dataset.o !== undefined) { D.options[+t.dataset.o] = t.value; delete D.sent; keep(); return; } if (t.dataset.m) { D[t.dataset.m] = t.value; delete D.sent; keep(); } else if (t.dataset.g !== undefined && t.dataset.k) { D.guests[+t.dataset.g][t.dataset.k] = t.value; delete D.sent; keep(); } else return;
+  t.classList.remove('bad'); t.parentElement.querySelector('.err')?.remove();
+  if (scene && (t.dataset.m === 'from' || t.dataset.k === 'name')) show({ ...scene, names: plate(+t.dataset.g || 0) });
+});
+/* камера наближається до таблички, поки вводять імена, і до зайчиків, поки пишуть лист */
+const look = e => { if (!scene || !/^#\/new\/[23]/.test(location.hash)) return; const d = e.type === 'focusin' ? e.target.dataset : {}, n = d.m === 'from' || d.k === 'name', view = n ? 'plate' : d.m === 'text' ? 'face' : 'full'; if (view !== scene.view || n) show({ ...scene, view, names: plate(+d.g || 0) }); };
+document.addEventListener('focusin', look); document.addEventListener('focusout', look);
+document.addEventListener('pointerdown', () => skipLove?.());
+document.addEventListener('change', async e => {
+  if (e.target.id === 'accept') { accept = e.target.checked; $('[data-a=create]').disabled = !accept; }
+  if (e.target.id === 'file') { for (const f of [...e.target.files].slice(0, cfg().max.photosPlan - PH.length)) try { PH.push(await shrink(f)); } catch { toast('Не вдалося відкрити фото ' + f.name); } redraw(); }
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault(); if (busy) return; busy = true; const f = e.target, v = i => $('#' + i).value;
+  try {
+    if (f.id === 'rf') { await api('POST', '/api/restore', { key: v('rk').trim() }); await load(); toast('Доступ відновлено'); render(); }
+    if (f.id === 'pf') { await api('POST', `/api/payments/${f.dataset.id}/claim`, { payer: $('#payer')?.value }); method = ''; await load(); render(); top_(); }
+    if (f.id === 'cf') { await Web.useCode(v('cc')); await load(); toast('Тариф відкрито'); render(); }
+    if (f.id === 'wl') { await Web.admin.login(v('wt')); await vWebAdmin(); }
+    if (f.id === 'wg') { const c = Web.admin.parse(v('wc')); if (!c) throw new Error('Код має вигляд 7-ABCD2345. Перевір його.'); const sum = AD.settings['price_' + c.product]; if (confirm(`${WHAT[c.product]}. На картку справді надійшло ${sum} грн?`)) { await Web.admin.grant(c.code); toast('Доступ видано'); await vWebAdmin(); } }
+    if (f.id === 'ws') { await Web.admin.settings(Object.fromEntries(new FormData(f))); toast('Збережено'); await vWebAdmin(); }
+    if (f.id === 'hf') { await api('POST', '/api/complaints', { topic: v('ht'), body: v('hb'), contact: v('hc'), guest: f.dataset.g }); set(page('Дякуємо', '<p>Звернення отримано. Відповімо на залишений контакт.</p><a class="btn" href="#/">На головну</a>')); }
+    if (f.id === 'lf') { await api('POST', '/api/admin/login', { password: v('lp') }); await vAdmin(); }
+    if (f.id === 'sf') { await api('POST', '/api/admin/settings', Object.fromEntries(new FormData(f))); toast('Збережено'); await vAdmin(); }
+  } catch (x) { const b = $('#he') || $('#le') || $('#we'); if (b) b.textContent = x.message; else toast(x.message); } finally { busy = false; }
+});
+
+/* ───────── вибір вигляду й назви (лише власник сайту) ───────── */
+const NAMES = ['Тук-тук', 'Цьом', 'Підемо?', 'Завітай', 'Вушка', 'Хоп!', 'Зая кличе'];
+function vLook() {
+  if (!ME.canLook) return go('#/');
+  const u = (n, l) => window.IMG?.[l + '/' + n] || `img/${l}/${n}.webp`;
+  set(`<div class="page stack w pickers in"><h1>Який сайт твій?</h1><p>Торкнися варіанта, і він одразу відкриється. Обрати інший можна будь-коли.</p>
+  <div class="cols3">${Object.entries(LOOKS).map(([k, l]) => `<button class="lookc" data-c="${k}" data-a="look" data-v="${k}" aria-pressed="${k === LK}"><strong>${l.brand}</strong><img src="${u('home', k)}" alt=""><span><b>${l.kind}</b>${l.about}</span></button>`).join('')}</div>
+  <div class="box stack t"><h2>Назва</h2><p class="small soft">Її можна поєднати з будь-яким виглядом.</p><div class="row">${NAMES.map(n => `<button class="chip" data-a="named" data-v="${n}" aria-pressed="${n === BRAND}">${n}</button>`).join('')}</div>
+  <label class="f">Або своя<input type="text" id="bn" maxlength="16" value="${esc(BRAND)}"></label><div><button class="btn sm" data-a="named">Зберегти назву</button></div></div><a class="btn alt" href="#/">На головну</a></div>`);
+}
+const saveLook = async (look, brand) => { await api('POST', '/api/look', { look, brand }); location.assign(LOCAL ? location.pathname + '#/' : '/#/'); location.reload(); };
+Object.assign(ACT, { look: el => saveLook(el.dataset.v, LOOKS[el.dataset.v].brand), named: el => { const n = (el.dataset.v || $('#bn').value).trim(); if (!n) return toast('Напиши назву'); return saveLook(LK, n); } });
+
+/* ───────── маршрути ───────── */
+function render() {
+  const [, a, b] = location.hash.split('/'); if (music.on) music.stop(); if (!['new', 'share', 'pay'].includes(a)) at = '';
+  if (a === 'new') { if (D.sent) { D = blank(); PH = []; VO = ''; keep(); } return vNew(Math.min(6, Math.max(1, +b || 1))); }
+  ({ my: vMy, prices: vPrices, share: vShare, pay: vPay, doc: vDoc, help: vHelp, look: vLook, i: openGuest, ...(WEB && { g: openGuest, r: vReply, admin: vWebAdmin }) }[a] || vHome)(b);
+}
+async function poll() {
+  if (document.hidden) return; const old = ME;
+  const pid = +(/^#\/pay\/(\d+)/.exec(location.hash) || [])[1], pp = pid && old.payments.find(p => p.id === pid && p.status !== 'paid');
+  try { if (pp && (cfg().pay.mono || cfg().pay.liqpay)) await api('POST', `/api/payments/${pid}/check`, {}).catch(() => {}); await load(); } catch { return; }
+  const news = ME.invites.flatMap(i => i.guests.filter(g => !g.seen && g.answered !== old.invites.find(x => x.id === i.id)?.guests.find(x => x.id === g.id)?.answered));
+  for (const g of news.slice(0, 3)) toast(`${g.name}: ${ST[g.answer][1]}`);
+  const a = location.hash.split('/')[1], ch = (x, k) => JSON.stringify(x[k]) !== JSON.stringify(ME[k]);
+  if ((a === 'my' && (WEB ? !$('#cc')?.value : $('#rf')?.hidden) && (ch(old, 'invites') || ch(old, 'payments'))) || (a === 'pay' && ch(old, 'payments'))) redraw();
+  else if (news.length && (!a || a === 'prices')) redraw();
+}
+(async () => {
+  const p = LOCAL ? '/' : location.pathname; document.fonts.load('600 30px Caveat', 'Аа'); if (SITE.theme && THEME[SITE.theme]) paint(SITE.theme);
+  try {
+    if (FILE && await toServer()) return;
+    if (p === '/admin') return await vAdmin();
+    await load();
+    const ret = +new URLSearchParams(location.search).get('pay'); if (p === '/' && ret) { back = ret; history.replaceState(null, '', '/#/pay/' + ret); }
+    if (p.startsWith('/i/')) return await openGuest(p.slice(3));
+    addEventListener('hashchange', () => { render(); top_(); }); if (ME.canLook && !LOCAL && !cfg().look && !trial && !location.hash) location.hash = '#/look'; render(); if (!FILE) setInterval(poll, WEB ? 6e4 : 12000);
+    if (back) for (let i = 0; i < 12 && back; i++) { await poll(); if (ME.payments.find(p => p.id === back)?.status === 'paid') { back = 0; break; } await new Promise(r => setTimeout(r, 3000)); }
+  } catch (e) { console.error(e); set(`<div class="page stack in"><h1>Не вдалося завантажити</h1><p>${esc(e.message)}</p><a class="btn" href="${esc(p)}">Спробувати ще раз</a></div>`); }
+})();
+</script>
+</body>
+</html>

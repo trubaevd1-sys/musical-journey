@@ -1,0 +1,17 @@
+{
+  "name": "pidemo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сервіс інтерактивних запрошень із зайчиками",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node tools/build.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
